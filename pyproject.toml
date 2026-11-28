@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "regassist"
+version = "0.1.0"
+description = "Advanced RAG assistant for tech and AI regulation, built in layers"
+requires-python = ">=3.12"
+# add each library in the phase that first needs it (see ROADMAP.md)
+dependencies = [
+    "certifi>=2026.11.20",
+    "google-genai>=3.6.1",
+    "pymongo>=4.20.2",
+    "pypdf>=7.2.0",
+    "python-dotenv",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

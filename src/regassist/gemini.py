@@ -1,0 +1,59 @@
+"""The two Gemini calls (embed, generate), with waiting on rate limits."""
+
+import json
+import re
+import time
+
+from google import genai
+from google.genai import errors, types
+
+DIMENSIONS = 768
+RETRY_CODES = {429, 500, 502, 503, 504}
+
+
+class DailyQuotaExhausted(Exception):
+    pass
+
+
+def make_client(api_key: str) -> genai.Client:
+    return genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=90_000))  # ms
+
+
+def with_retry(call, attempts: int = 8):
+    for attempt in range(attempts):
+        try:
+            return call()
+        except errors.APIError as error:
+            if error.code not in RETRY_CODES:
+                raise
+            details = json.dumps(error.details, default=str)
+            if error.code == 429 and "PerDay" in details:
+                raise DailyQuotaExhausted(error.message) from error
+            if attempt == attempts - 1:
+                raise
+            # Google usually says how long to wait; otherwise back off exponentially
+            told = re.search(r'"retryDelay": "([\d.]+)s"', details)
+            delay = float(told[1]) + 1 if told else min(60, 5 * 2**attempt)
+            print(f"  Gemini returned {error.code}, waiting {delay:.0f}s", flush=True)
+            time.sleep(delay)
+
+
+def embed(client: genai.Client, model: str, texts: list[str]) -> list[list[float]]:
+    # gemini-embedding-2 merges a plain list of strings into ONE vector,
+    # so every text needs its own Content object
+    contents = [types.Content(parts=[types.Part.from_text(text=text)]) for text in texts]
+    config = types.EmbedContentConfig(output_dimensionality=DIMENSIONS)
+    response = with_retry(lambda: client.models.embed_content(model=model, contents=contents, config=config))
+    vectors = [embedding.values for embedding in response.embeddings]
+    if len(vectors) != len(texts):
+        raise RuntimeError(f"Asked for {len(texts)} embeddings, got {len(vectors)}")
+    return vectors
+
+
+def embed_query(client: genai.Client, model: str, question: str) -> list[float]:
+    return embed(client, model, [f"task: question answering | query: {question}"])[0]
+
+
+def generate(client: genai.Client, model: str, system: str, prompt: str):
+    config = types.GenerateContentConfig(system_instruction=system)
+    return with_retry(lambda: client.models.generate_content(model=model, contents=prompt, config=config))
