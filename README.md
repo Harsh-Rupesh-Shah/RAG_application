@@ -27,6 +27,18 @@ uv run python -m regassist.chat               # ask questions
 uv run python -m regassist.chat "What is a personal data breach?"
 ```
 
+## Evaluate
+
+```bash
+uv run python -m regassist.evaluate --check            # offline: validate the questions
+uv run python -m regassist.evaluate --check-judge      # test the grading model
+uv run python -m regassist.evaluate --retrieval-only   # search scores
+uv run python -m regassist.evaluate --set hard         # search and answer scores, hard questions
+uv run python -m regassist.evaluate                    # both question sets
+```
+
+Metrics are explained in [docs/phase-2.md](docs/phase-2.md).
+
 Documents go in `data/raw/` (see [docs/data-plan.md](docs/data-plan.md) for file names).
 How it works: [docs/phase-1.md](docs/phase-1.md).
 Code line by line: [docs/code-walkthrough.md](docs/code-walkthrough.md).

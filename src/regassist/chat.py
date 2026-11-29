@@ -36,7 +36,7 @@ def answer(question: str, settings, client, collection) -> None:
         print("No chunks came back. Run: uv run python -m regassist.ingest")
         return
     retrieved = time.monotonic()
-    response = gemini.generate(client, settings.gemini_model, SYSTEM, build_prompt(question, hits))
+    response, _ = gemini.generate(client, settings.gemini_model, SYSTEM, build_prompt(question, hits))
     print(f"\n{response.text or 'The model returned no text.'}\n\nSources")
     for n, hit in enumerate(hits, start=1):
         pages = f"p. {hit['page_start']}" if hit["page_start"] == hit["page_end"] \

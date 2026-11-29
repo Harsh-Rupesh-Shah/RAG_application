@@ -17,7 +17,7 @@ measured results. A phase is not done without it. Phase 0: [docs/phase-0.md](doc
 |---|---|---|---|
 | 0. Base | Project skeleton, config, tests | python-dotenv, pytest | `pytest` passes (done) |
 | 1. Cited chatbot | Small corpus: parse, one simple chunking strategy, embed, store, vector search, answer with citations, command-line chat | google-genai, pymongo, pypdf | A question returns an answer citing document and section (done) |
-| 2. Evaluation | 30-50 questions with expected answer and exact supporting text, including multi-hop and unanswerable ones. hit@5, MRR, answer quality, tokens, latency | Ragas (retrieval scores in plain Python) | One command prints a scorecard |
+| 2. Evaluation | 30-50 questions with expected answer and exact supporting text, including multi-hop and unanswerable ones. hit@5, MRR, answer quality, tokens, latency | Own judge and retrieval scores in plain Python (Ragas deferred) | One command prints a scorecard (done; baseline in [docs/phase-2.md](docs/phase-2.md)) |
 | 3. Ingestion and chunking | Better parsing, tables, metadata (law, article, version, date), compare fixed, recursive, structure-aware, semantic, parent-child and contextual chunking, safe re-indexing. Grow to the medium corpus | Docling or similar | A strategy is chosen by scores |
 | 4. Hybrid search | Atlas Search BM25 plus vectors, our own RRF, metadata filters | Atlas Search | Better on article numbers and exact terms |
 | 5. Reranking | Retrieve 20, rerank to 5 | Reranker, chosen in this phase | Scores up, answer prompt smaller |

@@ -1,8 +1,8 @@
-# Code walkthrough (phase 1)
+# Code walkthrough (phases 1 and 2)
 
 Every file in `src/regassist/`, line by line. `L12` means line 12. Line numbers match
-the code at the end of phase 1. Concepts (embeddings, cosine similarity, HNSW) are in
-[phase-1.md](phase-1.md).
+the code at the end of phase 2. Concepts are in [phase-1.md](phase-1.md) (embeddings,
+cosine similarity, HNSW) and [phase-2.md](phase-2.md) (evaluation metrics).
 
 Read in this order: [the flow](#the-flow), then the files in the order they are used.
 
@@ -78,19 +78,21 @@ chat.main()
   `parents[2]` goes up past `regassist` and `src` to the `RAG` folder.
 - **L8** `DATA_DIR`: `/` joins paths, giving `RAG/data`.
 - **L11** `@dataclass(frozen=True)`: generate the constructor and forbid later changes.
-- **L12-17** `Settings`: the five values the program needs.
-- **L20** `get_settings`: builds a `Settings` object.
-- **L21** copies the lines of `.env` into environment variables, without overwriting
+- **L12-18** `Settings`: the six values the program needs. `judge_model` was added in
+  phase 2.
+- **L21** `get_settings`: builds a `Settings` object.
+- **L22** copies the lines of `.env` into environment variables, without overwriting
   ones that already exist.
-- **L22-28** `os.getenv(name, "")` reads a variable, or `""` if absent.
-  `os.getenv(name) or "default"` also uses the default when the value is blank.
-- **L31-32** `require_settings`: the strict version, with its description.
-- **L33** reads the settings.
-- **L35** the three values that have no safe default.
-- **L36** for each name, `getattr` reads that field; empty ones are collected in
+- **L23-31** `os.getenv(name, "")` reads a variable, or `""` if absent.
+  `os.getenv(name) or "default"` also uses the default when the value is blank. L30
+  picks the model that grades answers.
+- **L34-35** `require_settings`: the strict version, with its description.
+- **L36** reads the settings.
+- **L38** the three values that have no safe default.
+- **L39** for each name, `getattr` reads that field; empty ones are collected in
   capitals, as they appear in `.env`.
-- **L37-38** if anything is missing, stop the program with a message naming it.
-- **L39** otherwise return the settings.
+- **L40-41** if anything is missing, stop the program with a message naming it.
+- **L42** otherwise return the settings.
 
 ## parse.py: PDF to sections
 
@@ -210,10 +212,14 @@ chat.main()
 - **L47** take the numbers from each result.
 - **L48-49** fail loudly if the count is wrong.
 - **L50** return the vectors.
-- **L53-54** `embed_query`: add the question prefix, embed, and return the only vector (`[0]`).
-- **L57** `generate`: asks the answer model.
-- **L58** the system instruction holds the standing rules.
-- **L59** call it with retries and return the full response.
+- **L53-55** `query_text`: the question with the prefix the embedding model expects.
+  Evaluation uses it too, as part of the cache key.
+- **L58-59** `embed_query`: embed that text and return the only vector (`[0]`).
+- **L62-63** `generate`: asks a model. `schema=None` means the argument is optional.
+- **L64** the system instruction holds the standing rules.
+- **L65-67** with a schema, the model must reply with JSON of that exact shape.
+- **L69-72** `call`: note the time, ask the model, return the response and the seconds taken.
+- **L74** run `call` with retries. Time spent waiting on rate limits is not counted.
 
 ## store.py: MongoDB
 
@@ -312,7 +318,7 @@ chat.main()
 - **L34** search.
 - **L35-37** nothing returned: advise and leave.
 - **L38** note when retrieval ended.
-- **L39** generate the answer.
+- **L39** generate the answer. `generate` also returns a duration, which `_` ignores.
 - **L40** print it, or a notice if empty.
 - **L41** for each source:
 - **L42-43** show `p. 5` for one page or `pp. 5-6` for two; `\` continues the line.
@@ -336,6 +342,115 @@ chat.main()
 - **L77-78** single-question mode ends after one answer.
 - **L81-82** run `main` when started as a program.
 
+## evaluate.py: scoring (phase 2)
+
+- **L1** description, also shown by `--help`.
+- **L3-10** options, hashing, JSON, patterns, statistics, timing, dates, and `Literal`
+  (a value limited to listed choices).
+- **L12-15** error classes, and `BaseModel` for describing data shapes.
+- **L17-21** our own files. Evaluation reuses chat's prompt and search, so it tests the
+  real system.
+- **L23-24** the two question files and where results are written.
+- **L25** depth of the second search.
+- **L26** the refusal sentence that chat's instructions ask for.
+- **L27** points per grade.
+- **L29-40** `JUDGE_SYSTEM`: the grading rules given to the judge model.
+- **L43-46** `KeyPoint`: one point of the reference answer, what the answer says about
+  it, and whether it is the same, missing or changed.
+- **L49-53** `Claim`: one statement in the answer, the closest source text, how they
+  differ, then yes or no. Asking for the difference first makes the judge compare
+  before deciding.
+- **L56-59** `Verdict`: the full reply the judge must return.
+- **L62-64** `supported`: yes only if the judge said yes **and** named no difference.
+  `strip` removes spaces, dots and quotes around the word.
+- **L67-68** `judged_correctness`: turns the verdict into a grade.
+- **L69** the status of every key point.
+- **L70-71** anything changed, or nothing right: incorrect.
+- **L72-73** something missing, or any unsupported claim: partial.
+- **L74** otherwise correct.
+- **L77-80** `citations_ok`: the pattern finds `[1]` or `[1, 2]`; at least one number is
+  needed and all must be between 1 and 5.
+- **L83-84** `normalise`: collapse whitespace and ignore capitals.
+- **L87-88** `contains`: same document **and** the quote appears in the chunk text.
+- **L91-93** `evidence_ranks`: for each piece of evidence, the position of the first
+  result that contains it.
+- **L96** `retrieval_scores`: turns ranks into numbers.
+- **L97** the ranks that were found.
+- **L99-101** `hit`: found anything. `recall`: share found. `complete`: found all.
+- **L102** reciprocal rank: 1 divided by the best position.
+- **L103** recall in the deeper search.
+- **L107-109** `load_questions`: read one file or both, tagging each question with its set.
+- **L112-116** `check_questions`: collect problems, starting with repeated ids.
+- **L118-119** unanswerable questions must have no evidence; all others must have some.
+- **L120-121** every key-fact pattern must match the reference answer, which catches a
+  wrongly written pattern before it costs a run.
+- **L122-124** every quote must be inside at least one chunk.
+- **L125** an empty list means all is well.
+- **L128-129** `cached`: avoid paying twice for the same work.
+- **L130** one hash of all the inputs; `\x1f` separates them.
+- **L131-133** return a saved value if there is one.
+- **L134-136** otherwise run `make`, save, return. If `make` fails, nothing is saved.
+- **L139-141** `judge`: ask the judge model and check the reply fits `Verdict`.
+- **L144-145** `judge_prompt`: sources and question, then reference, then the answer.
+- **L148** `grade`: grades one answer.
+- **L149** can this question be answered from the documents?
+- **L150** the refusal sentence and the answer, both lower-cased, with quotes, stars and
+  dots trimmed.
+- **L151-152** a refusal is the bare sentence, or, for an answerable question, any reply
+  that opens with it.
+- **L153-156** a refusal is graded by rule: right only if unanswerable.
+- **L158-160** otherwise ask the judge, cached by model, rules, reply shape and prompt.
+- **L161-165** the code derives the grade and faithfulness, and keeps the verdict so you
+  can read it.
+- **L167-168** key facts: every pattern must appear in the answer. `None` if the
+  question has no patterns.
+- **L169** citations are required for answered, answerable questions.
+- **L170-171** record refusal and points.
+- **L172-173** `passed`: correct, fully supported, facts present and citations valid.
+- **L174** return the grade.
+- **L177-181** `evaluate_question`: get the question vector, from the cache or Gemini.
+- **L182-184** search exactly as chat does.
+- **L185-187** start the result row.
+- **L188-189** compare with exact search.
+- **L190-193** if there is evidence, search 20 deep and score both.
+- **L194-195** retrieval-only mode ends here.
+- **L197** the same prompt chat would build.
+- **L199-203** ask the answer model; keep text, duration and token counts.
+- **L205** cached by model, instructions and prompt.
+- **L206-209** add the answer and grade to the row.
+- **L212-214** `mean`: average of one field, skipping missing values.
+- **L217-220** `summarise`: group rows: all, then each set, then each type.
+  `dict.fromkeys` keeps unique names in order.
+- **L221-226** average every score in every group.
+- **L227-228** rows that have a grade.
+- **L229-231** `tally`: how many passed a check, out of how many it applied to.
+- **L233-239** overall checks, tokens and answer time.
+- **L242-244** `scorecard`: build the text; `show` prints `-` for a missing number.
+- **L246-250** table columns; answer columns appear only if answers were graded.
+- **L251-254** header and one row per group. `:>9` right-aligns in 9 characters.
+- **L255-262** the overall lines.
+- **L263-266** questions where some evidence was missed.
+- **L267-275** every answer that did not pass, with all its reasons.
+- **L276** join the lines.
+- **L279-292** `JUDGE_CASES`: six made-up cases, one correct and five with a known fault.
+- **L295-296** `check_judge`: test the examiner.
+- **L297-301** grade each case without the cache.
+- **L302-304** count it right if the judge accepts exactly the correct answer.
+- **L305** the judge's score out of 6.
+- **L308-316** options. Only one mode at a time; `--set` picks the questions.
+- **L317** only `--check` needs no secrets.
+- **L318-320** judge test, then stop.
+- **L322-329** load and validate; `--check` ends here.
+- **L331-332** warn if the model would grade itself.
+- **L333-334** connect.
+- **L335-339** refuse to score if the database does not match the current code.
+- **L341-346** evaluate one by one, showing progress.
+- **L347-350** on quota or service errors, stop; finished calls stay cached.
+- **L352-353** summarise and print.
+- **L354-358** record the settings behind these scores.
+- **L359-364** save everything to a dated file.
+- **L367-368** run `main` when started as a program.
+
 ## Tests
 
 Run with `uv run pytest`. They use no network. `assert x` fails the test if `x` is
@@ -344,6 +459,16 @@ false; `monkeypatch` temporarily replaces something for one test.
 | Test | What it does |
 |---|---|
 | `test_environment_overrides_defaults` | Sets one variable, blanks another; expects the set value and the default |
+| `test_evidence_needs_the_right_document_and_ignores_line_breaks` | A quote in the wrong document does not count |
+| `test_retrieval_scores` | Checks hit, recall and reciprocal rank on known ranks |
+| `test_question_sets_shape` | Two sets, unique ids, short quotes, key-fact patterns match references |
+| `test_every_quote_is_in_the_documents` | Every quote exists in a chunk; skipped without the PDFs |
+| `test_cache_runs_work_once_per_input` | Same inputs run once |
+| `test_exact_refusal_is_graded_without_the_judge` | Refusals are graded by rule |
+| `test_code_decides_the_grade_from_the_judges_points` | Six verdicts, each with the grade the code must give |
+| `test_citations` | Accepts real source numbers only |
+| `test_a_correct_verdict_still_fails_without_the_key_fact_or_a_citation` | A lenient judge cannot pass a wrong number or an uncited answer |
+| `test_summary_and_scorecard` | Averages and printed output |
 | `test_missing_secret_stops_with_its_name` | Removes the database name; expects an exit naming it |
 | `test_eu_headings_follow_sequence_and_noise_is_dropped` | Feeds fake pages with a quoted `Article 58`; expects only Articles 1 and 2 |
 | `test_india_sections_ignore_contents_pages_and_footnotes` | Expects contents pages, footnotes and schedule rows to create no sections |

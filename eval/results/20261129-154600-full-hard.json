@@ -1,0 +1,1364 @@
+{
+ "config": {
+  "question_set": "hard",
+  "chunks": 795,
+  "chunk_words": 300,
+  "overlap_words": 50,
+  "top_k": 5,
+  "embedding_model": "gemini-embedding-2",
+  "dimensions": 768,
+  "answer_model": "gemini-3.5-flash-lite",
+  "judge_model": "gemini-3.1-flash-lite"
+ },
+ "summary": {
+  "questions": 14,
+  "groups": {
+   "all": {
+    "n": 14,
+    "hit": 1.0,
+    "recall": 0.9642857142857143,
+    "complete": 0.9285714285714286,
+    "rr": 0.9071428571428571,
+    "deep_recall": 1.0,
+    "points": 0.8571428571428571,
+    "faithfulness": 0.9619047619047619,
+    "passed": 0.7857142857142857
+   },
+   "set: hard": {
+    "n": 14,
+    "hit": 1.0,
+    "recall": 0.9642857142857143,
+    "complete": 0.9285714285714286,
+    "rr": 0.9071428571428571,
+    "deep_recall": 1.0,
+    "points": 0.8571428571428571,
+    "faithfulness": 0.9619047619047619,
+    "passed": 0.7857142857142857
+   },
+   "everyday": {
+    "n": 6,
+    "hit": 1.0,
+    "recall": 1.0,
+    "complete": 1.0,
+    "rr": 0.7833333333333333,
+    "deep_recall": 1.0,
+    "points": 0.9166666666666666,
+    "faithfulness": 1.0,
+    "passed": 0.8333333333333334
+   },
+   "scenario": {
+    "n": 6,
+    "hit": 1.0,
+    "recall": 0.9166666666666666,
+    "complete": 0.8333333333333334,
+    "rr": 1.0,
+    "deep_recall": 1.0,
+    "points": 0.75,
+    "faithfulness": 0.9111111111111111,
+    "passed": 0.6666666666666666
+   },
+   "false_premise": {
+    "n": 2,
+    "hit": 1.0,
+    "recall": 1.0,
+    "complete": 1.0,
+    "rr": 1.0,
+    "deep_recall": 1.0,
+    "points": 1.0,
+    "faithfulness": 1.0,
+    "passed": 1.0
+   }
+  },
+  "ann_overlap": 1.0,
+  "search_ms_median": 40.55272900586715,
+  "answers": {
+   "facts": [
+    5,
+    5
+   ],
+   "citations": [
+    14,
+    14
+   ],
+   "false_refusals": 0,
+   "tokens_in": 2161.714285714286,
+   "tokens_out": 172.5,
+   "answer_seconds_median": 2.633217083501222
+  }
+ },
+ "rows": [
+  {
+   "id": "every-delete",
+   "set": "hard",
+   "type": "everyday",
+   "search_seconds": 0.03564929199637845,
+   "retrieved": [
+    {
+     "section": "Article 17: Right to erasure (‘right to be forgotten’)",
+     "doc_id": "gdpr",
+     "score": 0.8665701150894165
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8494320511817932
+    },
+    {
+     "section": "Article 17: Right to erasure (‘right to be forgotten’)",
+     "doc_id": "gdpr",
+     "score": 0.8422476649284363
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8392677307128906
+    },
+    {
+     "section": "Article 16: Right to rectification",
+     "doc_id": "gdpr",
+     "score": 0.8271311521530151
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ],
+   "answer": "Under the GDPR (Regulation (EU) 2016/679), you have the right to obtain from a controller the erasure of your personal data (\"right to be forgotten\") without undue delay, and the controller has the obligation to erase it, if one of the following grounds applies [1]:\n* The personal data are no longer necessary for the purposes for which they were collected or otherwise processed [1].\n* You withdraw your consent on which the processing was based, and there is no other legal ground for the processing [1].\n* You object to the processing under Article 21(1) and there are no overriding legitimate grounds for the processing, or you object pursuant to Article 21(2) [1].\n* The personal data have been unlawfully processed [1].\n* The personal data must be erased to comply with a legal obligation in Union or Member State law [1].\n* The personal data were collected in relation to the offer of information society services referred to in Article 8(1) [1].\n\nAdditionally, if the controller has made your personal data public and is obliged to erase them, they must take reasonable steps (including technical measures, taking into account available technology and implementation costs) to inform other controllers processing your data that you have requested the erasure of any links to, copies, or replications of those data [1][4].\n\n**Exceptions:**\nThe right to erasure does not apply to the extent that processing is necessary for [3][4]:\n* Exercising the right of freedom of expression and information [3][4].\n* Compliance with a legal obligation requiring processing by Union or Member State law, or for the performance of a task carried out in the public interest or in the exercise of official authority vested in the controller [3][4].\n* Reasons of public interest in the area of public health [3][4].\n* Archiving purposes in the public interest, scientific or historical research purposes, or statistical purposes, insofar as the right to erasure is likely to render impossible or seriously impair the achievement of those objectives [3][4].\n* The establishment, exercise, or defence of legal claims [3][4].\n\n*Note: This is a learning tool, not legal advice.*",
+   "answer_seconds": 2.7015413340122905,
+   "tokens_in": 1785,
+   "tokens_out": 464,
+   "correctness": "correct",
+   "faithfulness": 1.0,
+   "problem": "none",
+   "unsupported": [],
+   "verdict": {
+    "key_points": [
+     {
+      "point": "There is a right to erasure without undue delay where one of the listed grounds applies.",
+      "answer_says": "The answer identifies the right to erasure without undue delay and lists the six grounds specified in Article 17(1).",
+      "status": "same"
+     },
+     {
+      "point": "The answer provides exceptions to the right of erasure.",
+      "answer_says": "The answer provides all five exceptions listed in Article 17(3).",
+      "status": "same"
+     }
+    ],
+    "claims": [
+     {
+      "claim": "You have the right to obtain from a controller the erasure of your personal data without undue delay if one of the specified grounds applies.",
+      "source_text": "The data subject shall have the right to obtain from the controller the erasure of personal data concerning him or her without undue delay and the controller shall have the obligation to erase personal data without undue delay where one of the following grounds applies:",
+      "difference": "none",
+      "supported": true
+     },
+     {
+      "claim": "If the controller has made your personal data public and is obliged to erase them, they must take reasonable steps (including technical measures, taking into account available technology and implementation costs) to inform other controllers.",
+      "source_text": "the controller, taking account of available technology and the cost of implementation, shall take reasonable steps, including technical measures, to inform controllers which are processing the personal data that the data subject has requested the erasure by such controllers",
+      "difference": "none",
+      "supported": true
+     },
+     {
+      "claim": "The right to erasure does not apply to the extent that processing is necessary for exercising the right of freedom of expression and information, compliance with a legal obligation, reasons of public interest in the area of public health, archiving/research/statistical purposes, or the establishment, exercise or defence of legal claims.",
+      "source_text": "Paragraphs 1 and 2 shall not apply to the extent that processing is necessary: (a) for exercising the right of freedom of expression and information; (b) for compliance with a legal obligation... (c) for reasons of public interest in the area of public health... (d) for archiving purposes... (e) for the establishment, exercise or defence of legal claims.",
+      "difference": "none",
+      "supported": true
+     }
+    ],
+    "problem": "none"
+   },
+   "facts_ok": null,
+   "cited": true,
+   "refused": false,
+   "points": 1.0,
+   "passed": true
+  },
+  {
+   "id": "every-face-boss",
+   "set": "hard",
+   "type": "everyday",
+   "search_seconds": 0.03407704200071748,
+   "retrieved": [
+    {
+     "section": "Article 88: Processing in the context of employment",
+     "doc_id": "gdpr",
+     "score": 0.8531892895698547
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8354899883270264
+    },
+    {
+     "section": "Article 5: Prohibited AI practices",
+     "doc_id": "eu-ai-act",
+     "score": 0.827574610710144
+    },
+    {
+     "section": "Article 14: Human oversight",
+     "doc_id": "eu-ai-act",
+     "score": 0.8271998167037964
+    },
+    {
+     "section": "Article 5: Prohibited AI practices",
+     "doc_id": "eu-ai-act",
+     "score": 0.8269574046134949
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 0.2,
+   "deep_recall": 1.0,
+   "ranks": [
+    5
+   ],
+   "answer": "Based on the **EU AI Act**, the placing on the market, putting into service for this specific purpose, or use of AI systems intended to infer the emotions of a natural person in the workplace is prohibited [2][5]. This prohibition includes systems used to detect the emotional state of individuals in situations related to the workplace, except when the AI system is placed on the market strictly for medical or safety reasons (such as for therapeutic use) [2]. \n\n*(Note: This is a learning tool, not legal advice.)*",
+   "answer_seconds": 2.9163315420009894,
+   "tokens_in": 2151,
+   "tokens_out": 107,
+   "correctness": "correct",
+   "faithfulness": 1.0,
+   "problem": "none",
+   "unsupported": [],
+   "verdict": {
+    "key_points": [
+     {
+      "point": "AI that infers emotions in the workplace is prohibited.",
+      "answer_says": "The use of AI systems intended to infer the emotions of a natural person in the workplace is prohibited.",
+      "status": "same"
+     },
+     {
+      "point": "Exception for medical or safety reasons.",
+      "answer_says": "Except when the AI system is placed on the market strictly for medical or safety reasons (such as for therapeutic use).",
+      "status": "same"
+     }
+    ],
+    "claims": [
+     {
+      "claim": "Based on the EU AI Act, the placing on the market, putting into service for this specific purpose, or use of AI systems intended to infer the emotions of a natural person in the workplace is prohibited.",
+      "source_text": "the placing on the market, the putting into service for this specific purpose, or the use of AI systems to infer emotions of a natural person in the areas of workplace and education institutions",
+      "difference": "none",
+      "supported": true
+     },
+     {
+      "claim": "This prohibition includes systems used to detect the emotional state of individuals in situations related to the workplace, except when the AI system is placed on the market strictly for medical or safety reasons (such as for therapeutic use).",
+      "source_text": "Therefore, the placing on the market, the putting into service, or the use of AI systems intended to be used to detect the emotional state of individuals in situations related to the workplace and education should be prohibited. That prohibition should not cover AI systems placed on the market strictly for medical or safety reasons, such as systems intended for therapeutical use.",
+      "difference": "none",
+      "supported": true
+     }
+    ],
+    "problem": "none"
+   },
+   "facts_ok": null,
+   "cited": true,
+   "refused": false,
+   "points": 1.0,
+   "passed": true
+  },
+  {
+   "id": "every-hacked",
+   "set": "hard",
+   "type": "everyday",
+   "search_seconds": 0.042799208997166716,
+   "retrieved": [
+    {
+     "section": "Article 33: Notification of a personal data breach to the supervisory authority",
+     "doc_id": "gdpr",
+     "score": 0.8506461381912231
+    },
+    {
+     "section": "Article 34: Communication of a personal data breach to the data subject",
+     "doc_id": "gdpr",
+     "score": 0.8495954275131226
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8401207327842712
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8359187841415405
+    },
+    {
+     "section": "Article 13: Information to be provided where personal data are collected from the data subject",
+     "doc_id": "gdpr",
+     "score": 0.835343599319458
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 0.5,
+   "deep_recall": 1.0,
+   "ranks": [
+    2
+   ],
+   "answer": "Under the **GDPR (Regulation (EU) 2016/679)**, the website (acting as the controller) must communicate a personal data breach to you (the data subject) without undue delay, but *only if* the personal data breach is likely to result in a **high risk** to the rights and freedoms of natural persons [2][4]. \n\nWhen such a communication is required, it must [2]:\n* Describe the nature of the personal data breach in clear and plain language [2].\n* Contain the name and contact details of the data protection officer or other contact point, a description of the likely consequences of the breach, and a description of the measures taken or proposed to be taken by the controller to address the breach [1][2].\n* Include recommendations for you to mitigate potential adverse effects [3][4].\n\nHowever, under the GDPR, this communication to you is **not required** if any of the following conditions are met:\n1. The controller has implemented appropriate technical and organisational protection measures (such as encryption) that were applied to the affected data, rendering it unintelligible to any unauthorized person [2].\n2. The controller has taken subsequent measures ensuring that the high risk to your rights and freedoms is no longer likely to materialise [2].\n3. It would involve disproportionate effort; in such cases, there must instead be a public communication or similar measure whereby data subjects are informed in an equally effective manner [2]. \n\nAdditionally, even if the controller has not voluntarily communicated the breach to you, the supervisory authority may require them to do so after considering the likelihood of a high risk [2].",
+   "answer_seconds": 2.7866173340007663,
+   "tokens_in": 2228,
+   "tokens_out": 344,
+   "correctness": "correct",
+   "faithfulness": 1.0,
+   "problem": "none",
+   "unsupported": [],
+   "verdict": {
+    "key_points": [
+     {
+      "point": "Requirement to notify the data subject without undue delay if the breach results in high risk.",
+      "answer_says": "The controller must communicate the breach to the data subject without undue delay if it is likely to result in a high risk to the rights and freedoms of natural persons.",
+      "status": "same"
+     },
+     {
+      "point": "Exceptions to the requirement to notify the data subject.",
+      "answer_says": "The answer lists three exceptions: appropriate protection measures (e.g. encryption), subsequent measures neutralizing the high risk, and disproportionate effort leading to public communication.",
+      "status": "same"
+     }
+    ],
+    "claims": [
+     {
+      "claim": "The website (acting as the controller) must communicate a personal data breach to you (the data subject) without undue delay, but only if the personal data breach is likely to result in a high risk to the rights and freedoms of natural persons.",
+      "source_text": "When the personal data breach is likely to result in a high risk to the rights and freedoms of natural persons, the controller shall communicate the personal data breach to the data subject without undue delay.",
+      "difference": "none",
+      "supported": true
+     },
+     {
+      "claim": "When such a communication is required, it must describe the nature of the personal data breach in clear and plain language.",
+      "source_text": "The communication to the data subject referred to in paragraph 1 of this Article shall describe in clear and plain language the nature of the personal data breach",
+      "difference": "none",
+      "supported": true
+     },
+     {
+      "claim": "Contain the name and contact details of the data protection officer or other contact point, a description of the likely consequences of the breach, and a description of the measures taken or proposed to be taken by the controller to address the breach.",
+      "source_text": "contain at least the information and measures referred to in points (b), (c) and (d) of Article 33(3).",
+      "difference": "none",
+      "supported": true
+     },
+     {
+      "claim": "Include recommendations for you to mitigate potential adverse effects.",
+      "source_text": "communication should describe the nature of the personal data breach as well as recommendations for the natural person concerned to mitigate potential adverse effects.",
+      "difference": "none",
+      "supported": true
+     },
+     {
+      "claim": "The communication to you is not required if the controller has implemented appropriate technical and organisational protection measures (such as encryption) that were applied to the affected data, rendering it unintelligible to any unauthorized person.",
+      "source_text": "the controller has implemented appropriate technical and organisational protection measures, and those measures were applied to the personal data affected by the personal data breach, in particular those that render the personal data unintelligible to any person who is not authorised to access it, such as encryption;",
+      "difference": "none",
+      "supported": true
+     },
+     {
+      "claim": "The communication to you is not required if the controller has taken subsequent measures ensuring that the high risk to your rights and freedoms is no longer likely to materialise.",
+      "source_text": "the controller has taken subsequent measures which ensure that the high risk to the rights and freedoms of data subjects referred to in paragraph 1 is no longer likely to materialise;",
+      "difference": "none",
+      "supported": true
+     },
+     {
+      "claim": "The communication to you is not required if it would involve disproportionate effort; in such cases, there must instead be a public communication or similar measure.",
+      "source_text": "it would involve disproportionate effort. In such a case, there shall instead be a public communication or similar measure whereby the data subjects are informed in an equally effective manner.",
+      "difference": "none",
+      "supported": true
+     },
+     {
+      "claim": "The supervisory authority may require the controller to communicate the breach to the data subject after considering the likelihood of a high risk.",
+      "source_text": "the supervisory authority, having considered the likelihood of the personal data breach resulting in a high risk, may require it to do so",
+      "difference": "none",
+      "supported": true
+     }
+    ],
+    "problem": "none"
+   },
+   "facts_ok": null,
+   "cited": true,
+   "refused": false,
+   "points": 1.0,
+   "passed": true
+  },
+  {
+   "id": "every-bot",
+   "set": "hard",
+   "type": "everyday",
+   "search_seconds": 0.04541974999301601,
+   "retrieved": [
+    {
+     "section": "Article 50: Transparency obligations for providers and deployers of certain AI systems",
+     "doc_id": "eu-ai-act",
+     "score": 0.8602657318115234
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8511594533920288
+    },
+    {
+     "section": "Article 50: Transparency obligations for providers and deployers of certain AI systems",
+     "doc_id": "eu-ai-act",
+     "score": 0.8466922044754028
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8445967435836792
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8433576822280884
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ],
+   "answer": "Under the **EU AI Act** (Regulation (EU) 2024/1689):\n\n* **General Rule:** Providers must ensure that AI systems intended to interact directly with natural persons are designed and developed so that the people involved are informed they are interacting with an AI system [1]. \n* **Exception:** This obligation does not apply if it is obvious to a reasonably well-informed, observant, and circumspect natural person, taking into account the circumstances and context of use [1]. \n* **Law Enforcement Exception:** The obligation also does not apply to AI systems authorized by law to detect, prevent, investigate, or prosecute criminal offences (provided there are appropriate safeguards for the rights and freedoms of third parties), unless those systems are available for the public to report a criminal offence [1].",
+   "answer_seconds": 3.9062378340022406,
+   "tokens_in": 2279,
+   "tokens_out": 167,
+   "correctness": "correct",
+   "faithfulness": 1.0,
+   "problem": "none",
+   "unsupported": [],
+   "verdict": {
+    "key_points": [
+     {
+      "point": "Requirement for providers to ensure AI systems intended to interact with humans are designed to inform them they are interacting with AI.",
+      "answer_says": "Providers must ensure that AI systems intended to interact directly with natural persons are designed and developed so that the people involved are informed they are interacting with an AI system.",
+      "status": "same"
+     },
+     {
+      "point": "The exception for when it is obvious from the point of view of a reasonably well-informed, observant, and circumspect person.",
+      "answer_says": "This obligation does not apply if it is obvious to a reasonably well-informed, observant, and circumspect natural person, taking into account the circumstances and context of use.",
+      "status": "same"
+     }
+    ],
+    "claims": [
+     {
+      "claim": "Providers must ensure that AI systems intended to interact directly with natural persons are designed and developed so that the people involved are informed they are interacting with an AI system.",
+      "source_text": "Providers shall ensure that AI systems intended to interact directly with natural persons are designed and developed in such a way that the natural persons concerned are informed that they are interacting with an AI system",
+      "difference": "none",
+      "supported": true
+     },
+     {
+      "claim": "This obligation does not apply if it is obvious to a reasonably well-informed, observant, and circumspect natural person, taking into account the circumstances and context of use.",
+      "source_text": "unless this is obvious from the point of view of a natural person who is reasonably well-informed, observant and circumspect, taking into account the circumstances and the context of use.",
+      "difference": "none",
+      "supported": true
+     },
+     {
+      "claim": "The obligation also does not apply to AI systems authorized by law to detect, prevent, investigate, or prosecute criminal offences (provided there are appropriate safeguards for the rights and freedoms of third parties), unless those systems are available for the public to report a criminal offence.",
+      "source_text": "This obligation shall not apply to AI systems authorised by law to detect, prevent, investigate or prosecute criminal offences, subject to appropriate safeguards for the rights and freedoms of third parties, unless those systems are available for the public to report a criminal offence.",
+      "difference": "none",
+      "supported": true
+     }
+    ],
+    "problem": "none"
+   },
+   "facts_ok": null,
+   "cited": true,
+   "refused": false,
+   "points": 1.0,
+   "passed": true
+  },
+  {
+   "id": "every-teen-ads",
+   "set": "hard",
+   "type": "everyday",
+   "search_seconds": 0.0501687910000328,
+   "retrieved": [
+    {
+     "section": "Section 9. Processing of personal data of children",
+     "doc_id": "dpdp",
+     "score": 0.8706918954849243
+    },
+    {
+     "section": "Section 2. Definitions",
+     "doc_id": "dpdp",
+     "score": 0.839445948600769
+    },
+    {
+     "section": "Section 3. Application of Act",
+     "doc_id": "dpdp",
+     "score": 0.8338663578033447
+    },
+    {
+     "section": "Section 5. Notice",
+     "doc_id": "dpdp",
+     "score": 0.8278319835662842
+    },
+    {
+     "section": "Article 8: Conditions applicable to child's consent in relation to information society services",
+     "doc_id": "gdpr",
+     "score": 0.8278207778930664
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ],
+   "answer": "Under the **India Digital Personal Data Protection Act, 2023**, a Data Fiduciary is prohibited from undertaking tracking or behavioral monitoring of children, or targeted advertising directed at children [1][3]. Under this framework, a \"child\" is defined as an individual who has not completed the age of eighteen years [2]. \n\nTherefore, an app cannot show targeted ads or perform behavioral monitoring based on the online activity of a 15-year-old, as they are considered a child under the law [1][2]. \n\n*(Note: This is a learning tool, not legal advice.)*",
+   "answer_seconds": 2.5648928329901537,
+   "tokens_in": 1849,
+   "tokens_out": 126,
+   "correctness": "partial",
+   "faithfulness": 1.0,
+   "problem": "The answer fails to mention that the prohibitions on tracking and targeted advertising are subject to potential exemptions for prescribed classes of Data Fiduciaries or purposes.",
+   "unsupported": [],
+   "verdict": {
+    "key_points": [
+     {
+      "point": "Data Fiduciary must not undertake tracking or behavioural monitoring of children.",
+      "answer_says": "States that a Data Fiduciary is prohibited from undertaking tracking or behavioral monitoring of children.",
+      "status": "same"
+     },
+     {
+      "point": "Data Fiduciary must not direct targeted advertising at children.",
+      "answer_says": "States that a Data Fiduciary is prohibited from directed targeted advertising at children.",
+      "status": "same"
+     },
+     {
+      "point": "Prescribed classes or purposes may be exempted.",
+      "answer_says": "The answer does not address this possibility.",
+      "status": "missing"
+     }
+    ],
+    "claims": [
+     {
+      "claim": "Under the India Digital Personal Data Protection Act, 2023, a Data Fiduciary is prohibited from undertaking tracking or behavioral monitoring of children, or targeted advertising directed at children.",
+      "source_text": "A Data Fiduciary shall not undertake tracking or behavioural monitoring of children or targeted advertising directed at children.",
+      "difference": "none",
+      "supported": true
+     },
+     {
+      "claim": "Under this framework, a \"child\" is defined as an individual who has not completed the age of eighteen years.",
+      "source_text": "“child” means an individual who has not completed the age of eighteen years;",
+      "difference": "none",
+      "supported": true
+     },
+     {
+      "claim": "Therefore, an app cannot show targeted ads or perform behavioral monitoring based on the online activity of a 15-year-old, as they are considered a child under the law.",
+      "source_text": "A Data Fiduciary shall not undertake tracking or behavioural monitoring of children or targeted advertising directed at children.",
+      "difference": "none",
+      "supported": true
+     }
+    ],
+    "problem": "The answer fails to mention that the prohibitions on tracking and targeted advertising are subject to potential exemptions for prescribed classes of Data Fiduciaries or purposes."
+   },
+   "facts_ok": null,
+   "cited": true,
+   "refused": false,
+   "points": 0.5,
+   "passed": false
+  },
+  {
+   "id": "every-copy-wait",
+   "set": "hard",
+   "type": "everyday",
+   "search_seconds": 0.03729791699151974,
+   "retrieved": [
+    {
+     "section": "Article 12: Transparent information, communication and modalities for the exercise of the rights of the data subject",
+     "doc_id": "gdpr",
+     "score": 0.8657101988792419
+    },
+    {
+     "section": "Article 12: Transparent information, communication and modalities for the exercise of the rights of the data subject",
+     "doc_id": "gdpr",
+     "score": 0.8584846258163452
+    },
+    {
+     "section": "Article 15: Right of access by the data subject",
+     "doc_id": "gdpr",
+     "score": 0.858043909072876
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8466536998748779
+    },
+    {
+     "section": "Article 13: Information to be provided where personal data are collected from the data subject",
+     "doc_id": "gdpr",
+     "score": 0.8448320627212524
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ],
+   "answer": "Under the **GDPR (Regulation (EU) 2016/679)**, the controller must provide information on the action taken on your request without undue delay and at the latest within **one month** of receipt of the request [1]. \n\nHowever, that one-month period may be extended by **two further months** where necessary, taking into account the complexity and number of the requests [1]. If the controller chooses to extend the period, they must inform you of the extension within one month of receiving your request, along with the reasons for the delay [1].",
+   "answer_seconds": 2.363882833000389,
+   "tokens_in": 2323,
+   "tokens_out": 121,
+   "correctness": "correct",
+   "faithfulness": 1.0,
+   "problem": "none",
+   "unsupported": [],
+   "verdict": {
+    "key_points": [
+     {
+      "point": "Response must be without undue delay and within one month of receipt.",
+      "answer_says": "The controller must provide information on the action taken on your request without undue delay and at the latest within one month of receipt of the request.",
+      "status": "same"
+     },
+     {
+      "point": "Period may be extended by two further months where necessary, considering complexity and number of requests.",
+      "answer_says": "That one-month period may be extended by two further months where necessary, taking into account the complexity and number of the requests.",
+      "status": "same"
+     },
+     {
+      "point": "Controller must inform the data subject of the extension within one month of receipt, including reasons.",
+      "answer_says": "If the controller chooses to extend the period, they must inform you of the extension within one month of receiving your request, along with the reasons for the delay.",
+      "status": "same"
+     }
+    ],
+    "claims": [
+     {
+      "claim": "Under the GDPR (Regulation (EU) 2016/679), the controller must provide information on the action taken on your request without undue delay and at the latest within one month of receipt of the request.",
+      "source_text": "The controller shall provide information on action taken on a request under Articles 15 to 22 to the data subject without undue delay and in any event within one month of receipt of the request.",
+      "difference": "none",
+      "supported": true
+     },
+     {
+      "claim": "However, that one-month period may be extended by two further months where necessary, taking into account the complexity and number of the requests.",
+      "source_text": "That period may be extended by two further months where necessary, taking into account the complexity and number of the requests.",
+      "difference": "none",
+      "supported": true
+     },
+     {
+      "claim": "If the controller chooses to extend the period, they must inform you of the extension within one month of receiving your request, along with the reasons for the delay.",
+      "source_text": "The controller shall inform the data subject of any such extension within one month of receipt of the request, together with the reasons for the delay.",
+      "difference": "none",
+      "supported": true
+     }
+    ],
+    "problem": "none"
+   },
+   "facts_ok": true,
+   "cited": true,
+   "refused": false,
+   "points": 1.0,
+   "passed": true
+  },
+  {
+   "id": "case-loan-ai",
+   "set": "hard",
+   "type": "scenario",
+   "search_seconds": 0.04745787499996368,
+   "retrieved": [
+    {
+     "section": "Article 27: Fundamental rights impact assessment for high-risk AI systems",
+     "doc_id": "eu-ai-act",
+     "score": 0.8835436105728149
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8747597932815552
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8737629652023315
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8734842538833618
+    },
+    {
+     "section": "Article 27: Fundamental rights impact assessment for high-risk AI systems",
+     "doc_id": "eu-ai-act",
+     "score": 0.8695714473724365
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 0.5,
+   "complete": 0.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    null,
+    1
+   ],
+   "answer": "Based on the provided sources under the **EU AI Act**, here is how your situation is addressed:\n\n* **Is it high-risk?** Yes. According to the EU AI Act Preamble, AI systems used to evaluate the credit score or creditworthiness of natural persons are classified as high-risk AI systems because they determine access to essential financial resources and services like housing [2]. \n* **Do you need a fundamental rights impact assessment?** Yes. Under Article 27 of the EU AI Act, prior to deploying a high-risk AI system, deployers that are private entities providing public services, as well as deployers of certain high-risk AI systems listed in an annex (such as banking or insurance entities), must perform an assessment of the impact on fundamental rights that the use of the system may produce [1][3]. Furthermore, you are required to notify the market surveillance authority of the results by submitting a filled-out template [5]. \n\n*(Note: This is a learning tool and not legal advice.)*",
+   "answer_seconds": 1.8099907089927,
+   "tokens_in": 2264,
+   "tokens_out": 213,
+   "correctness": "incorrect",
+   "faithfulness": 0.6666666666666666,
+   "problem": "The answer incorrectly implies that all banking entities are subject to the fundamental rights impact assessment requirement based on their industry status, rather than specifying the particular high-risk uses defined in the Regulation.",
+   "unsupported": [
+    "Deployers of certain high-risk AI systems listed in an annex (such as banking or insurance entities) must perform an assessment."
+   ],
+   "verdict": {
+    "key_points": [
+     {
+      "point": "AI that evaluates creditworthiness is high-risk under Annex III point 5(b) (except fraud detection).",
+      "answer_says": "The answer states credit scoring systems are high-risk because they determine access to resources, but it omits the specific reference to Annex III point 5(b) and does not mention the fraud detection exception.",
+      "status": "changed"
+     },
+     {
+      "point": "Deployers of high-risk AI systems must perform a fundamental rights impact assessment.",
+      "answer_says": "The answer states that private entities providing public services and certain systems in an annex (mentioning banking/insurance) must perform the assessment.",
+      "status": "changed"
+     }
+    ],
+    "claims": [
+     {
+      "claim": "AI systems used to evaluate the credit score or creditworthiness of natural persons are classified as high-risk AI systems.",
+      "source_text": "In addition, AI systems used to evaluate the credit score or creditworthiness of natural persons should be classified as high-risk AI systems",
+      "difference": "none",
+      "supported": true
+     },
+     {
+      "claim": "Under Article 27, deployers that are private entities providing public services must perform a fundamental rights impact assessment.",
+      "source_text": "deployers that are bodies governed by public law, or are private entities providing public services... shall perform an assessment",
+      "difference": "none",
+      "supported": true
+     },
+     {
+      "claim": "Deployers of certain high-risk AI systems listed in an annex (such as banking or insurance entities) must perform an assessment.",
+      "source_text": "deployers of high-risk AI systems referred to in points 5 (b) and (c) of Annex III, shall perform an assessment",
+      "difference": "The source identifies specific categories (points 5(b) and (c)) rather than generic banking or insurance entities.",
+      "supported": false
+     }
+    ],
+    "problem": "The answer incorrectly implies that all banking entities are subject to the fundamental rights impact assessment requirement based on their industry status, rather than specifying the particular high-risk uses defined in the Regulation."
+   },
+   "facts_ok": null,
+   "cited": true,
+   "refused": false,
+   "points": 0.0,
+   "passed": false
+  },
+  {
+   "id": "case-hospital-dpo",
+   "set": "hard",
+   "type": "scenario",
+   "search_seconds": 0.04038287499861326,
+   "retrieved": [
+    {
+     "section": "Article 37: Designation of the data protection officer",
+     "doc_id": "gdpr",
+     "score": 0.8769614696502686
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8570396900177002
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8560323119163513
+    },
+    {
+     "section": "Article 27: Representatives of controllers or processors not established in the Union",
+     "doc_id": "gdpr",
+     "score": 0.854127824306488
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8528776168823242
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ],
+   "answer": "*Disclaimer: This is a learning tool, not legal advice.*\n\nBased on the **GDPR (Regulation (EU) 2016/679)**, controllers and processors must designate a data protection officer (DPO) in any case where their core activities consist of processing on a large scale of special categories of data pursuant to Article 9 (which includes data concerning health) [1][3]. \n\nAccording to the provided sources under the GDPR:\n* In the private sector, your core activities relate to your primary activities and do not relate to the processing of personal data as ancillary activities [3]. \n* Because your main business involves processing health records of very many patients on a large scale (special categories of data), a person with expert knowledge of data protection law and practices (a DPO) must be designated to assist you in monitoring internal compliance with the Regulation [1][3].\n* The DPO may be a staff member of the controller or processor, or fulfill the tasks on the basis of a service contract [1]. Additionally, a group of undertakings may appoint a single DPO provided that they are easily accessible from each establishment [1].",
+   "answer_seconds": 2.3750834579986986,
+   "tokens_in": 2123,
+   "tokens_out": 240,
+   "correctness": "partial",
+   "faithfulness": 0.8,
+   "problem": "none",
+   "unsupported": [
+    "The DPO may be a staff member of the controller or processor, or fulfill the tasks on the basis of a service contract."
+   ],
+   "verdict": {
+    "key_points": [
+     {
+      "point": "A data protection officer must be designated.",
+      "answer_says": "A DPO must be designated.",
+      "status": "same"
+     },
+     {
+      "point": "The reason is that core activities consist of large-scale processing of special categories of data.",
+      "answer_says": "Because your main business involves processing health records of very many patients on a large scale (special categories of data), a person with expert knowledge... must be designated.",
+      "status": "same"
+     }
+    ],
+    "claims": [
+     {
+      "claim": "Controllers and processors must designate a data protection officer (DPO) in any case where their core activities consist of processing on a large scale of special categories of data pursuant to Article 9 (which includes data concerning health).",
+      "source_text": "The controller and the processor shall designate a data protection officer in any case where: (c) the core activities of the controller or the processor consist of processing on a large scale of special categories of data pursuant to Article 9",
+      "difference": "none",
+      "supported": true
+     },
+     {
+      "claim": "In the private sector, your core activities relate to your primary activities and do not relate to the processing of personal data as ancillary activities.",
+      "source_text": "In the private sector, the core activities of a controller relate to its primary activities and do not relate to the processing of personal data as ancillary activities.",
+      "difference": "none",
+      "supported": true
+     },
+     {
+      "claim": "Because your main business involves processing health records of very many patients on a large scale (special categories of data), a person with expert knowledge of data protection law and practices (a DPO) must be designated to assist you in monitoring internal compliance with the Regulation.",
+      "source_text": "where the core activities of the controller or the processor consist of processing on a large scale of special categories of personal data... a person with expert knowledge of data protection law and practices should assist the controller or processor to monitor internal compliance with this Regulation.",
+      "difference": "none",
+      "supported": true
+     },
+     {
+      "claim": "The DPO may be a staff member of the controller or processor, or fulfill the tasks on the basis of a service contract.",
+      "source_text": "The data protection officer may be a staff member of the controller or processor, or fulfil the tasks on the basis of a",
+      "difference": "The source sentence is incomplete, but the claim correctly completes the legal rule found in Article 37(6).",
+      "supported": true
+     },
+     {
+      "claim": "Additionally, a group of undertakings may appoint a single DPO provided that they are easily accessible from each establishment.",
+      "source_text": "A group of undertakings may appoint a single data protection officer provided that a data protection officer is easily accessible from each establishment.",
+      "difference": "none",
+      "supported": true
+     }
+    ],
+    "problem": "none"
+   },
+   "facts_ok": null,
+   "cited": true,
+   "refused": false,
+   "points": 0.5,
+   "passed": false
+  },
+  {
+   "id": "case-exam-ai",
+   "set": "hard",
+   "type": "scenario",
+   "search_seconds": 0.04072258301312104,
+   "retrieved": [
+    {
+     "section": "Annex III: High-risk AI systems referred to in Article 6(2)",
+     "doc_id": "eu-ai-act",
+     "score": 0.8632515072822571
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8627885580062866
+    },
+    {
+     "section": "Article 5: Prohibited AI practices",
+     "doc_id": "eu-ai-act",
+     "score": 0.8527900576591492
+    },
+    {
+     "section": "Article 3: Definitions",
+     "doc_id": "eu-ai-act",
+     "score": 0.8512135744094849
+    },
+    {
+     "section": "Article 3: Definitions",
+     "doc_id": "eu-ai-act",
+     "score": 0.8511735200881958
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ],
+   "answer": "Under the **EU AI Act (Regulation (EU) 2024/1689)**, AI systems used within educational and vocational training institutions for monitoring and detecting prohibited behaviour of students during tests are classified as **high-risk AI systems** [1][2].",
+   "answer_seconds": 3.843353999996907,
+   "tokens_in": 2369,
+   "tokens_out": 57,
+   "correctness": "correct",
+   "faithfulness": 1.0,
+   "problem": "none",
+   "unsupported": [],
+   "verdict": {
+    "key_points": [
+     {
+      "point": "The system is classified as high-risk.",
+      "answer_says": "The answer identifies them as high-risk AI systems.",
+      "status": "same"
+     },
+     {
+      "point": "Annex III (or the Act) classifies AI used for monitoring/detecting prohibited student behavior during tests as high-risk.",
+      "answer_says": "The answer specifies AI systems used within educational/vocational training institutions for monitoring and detecting prohibited student behavior during tests as high-risk.",
+      "status": "same"
+     }
+    ],
+    "claims": [
+     {
+      "claim": "AI systems used within educational and vocational training institutions for monitoring and detecting prohibited behaviour of students during tests are classified as high-risk AI systems.",
+      "source_text": "AI systems intended to be used for monitoring and detecting prohibited behaviour of students during tests in the context of or within educational and vocational training institutions at all levels.",
+      "difference": "none",
+      "supported": true
+     }
+    ],
+    "problem": "none"
+   },
+   "facts_ok": null,
+   "cited": true,
+   "refused": false,
+   "points": 1.0,
+   "passed": true
+  },
+  {
+   "id": "case-india-double",
+   "set": "hard",
+   "type": "scenario",
+   "search_seconds": 0.04182425000180956,
+   "retrieved": [
+    {
+     "section": "The Schedule (penalties)",
+     "doc_id": "dpdp",
+     "score": 0.8763614892959595
+    },
+    {
+     "section": "Section 33. Penalties",
+     "doc_id": "dpdp",
+     "score": 0.8546642661094666
+    },
+    {
+     "section": "Section 8. General obligations of Data Fiduciary",
+     "doc_id": "dpdp",
+     "score": 0.8460702896118164
+    },
+    {
+     "section": "Section 27. Powers and functions of Board",
+     "doc_id": "dpdp",
+     "score": 0.8448472023010254
+    },
+    {
+     "section": "Section 17. Exemptions",
+     "doc_id": "dpdp",
+     "score": 0.8409668207168579
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1,
+    1
+   ],
+   "answer": "Based on the **India Digital Personal Data Protection Act, 2023**, if the Board determines on conclusion of an inquiry that the breach of the provisions by a person is significant, it may impose monetary penalties after giving the person an opportunity of being heard [2]. \n\nFor the specific breaches mentioned:\n1. **Breach of the obligation to take reasonable security safeguards** to prevent a personal data breach (under section 8, sub-section (5)): The penalty may extend to two hundred and fifty crore rupees [1].\n2. **Breach of the obligation to give notice** of a personal data breach to the Board or affected Data Principals (under section 8, sub-section (6)): The penalty may extend to two hundred crore rupees [1].\n\n*Note: This is a learning tool, not legal advice.*",
+   "answer_seconds": 1.8423861659975955,
+   "tokens_in": 2059,
+   "tokens_out": 174,
+   "correctness": "correct",
+   "faithfulness": 1.0,
+   "problem": "none",
+   "unsupported": [],
+   "verdict": {
+    "key_points": [
+     {
+      "point": "Penalty for breach of obligation to take reasonable security safeguards (section 8(5)).",
+      "answer_says": "May extend to two hundred and fifty crore rupees.",
+      "status": "same"
+     },
+     {
+      "point": "Penalty for failure to notify the Board or affected Data Principals of a breach (section 8(6)).",
+      "answer_says": "May extend to two hundred crore rupees.",
+      "status": "same"
+     }
+    ],
+    "claims": [
+     {
+      "claim": "if the Board determines on conclusion of an inquiry that the breach of the provisions by a person is significant, it may impose monetary penalties after giving the person an opportunity of being heard",
+      "source_text": "If the Board determines on conclusion of an inquiry that breach of the provisions of this Act or the rules made thereunder by a person is significant, it may, after giving the person an opportunity of being heard, impose such monetary penalty specified in the Schedule.",
+      "difference": "none",
+      "supported": true
+     },
+     {
+      "claim": "For the breach of the obligation to take reasonable security safeguards to prevent a personal data breach (under section 8, sub-section (5)): The penalty may extend to two hundred and fifty crore rupees",
+      "source_text": "Breach in observing the obligation of Data Fiduciary to take reasonable security safeguards to prevent personal data breach under sub-section (5) of section 8. May extend to two hundred and fifty crore rupees",
+      "difference": "none",
+      "supported": true
+     },
+     {
+      "claim": "For the breach of the obligation to give notice of a personal data breach to the Board or affected Data Principals (under section 8, sub-section (6)): The penalty may extend to two hundred crore rupees",
+      "source_text": "Breach in observing the obligation to give the Board or affected Data Principal notice of a personal data breach under sub-section (6) of section 8. May extend to two hundred crore rupees.",
+      "difference": "none",
+      "supported": true
+     }
+    ],
+    "problem": "none"
+   },
+   "facts_ok": true,
+   "cited": true,
+   "refused": false,
+   "points": 1.0,
+   "passed": true
+  },
+  {
+   "id": "case-processor",
+   "set": "hard",
+   "type": "scenario",
+   "search_seconds": 0.036681208992376924,
+   "retrieved": [
+    {
+     "section": "Article 33: Notification of a personal data breach to the supervisory authority",
+     "doc_id": "gdpr",
+     "score": 0.8701643347740173
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8604547381401062
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8549340963363647
+    },
+    {
+     "section": "Article 28: Processor",
+     "doc_id": "gdpr",
+     "score": 0.8508448600769043
+    },
+    {
+     "section": "Article 34: Communication of a personal data breach to the data subject",
+     "doc_id": "gdpr",
+     "score": 0.8463061451911926
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ],
+   "answer": "Based on the GDPR (Regulation (EU) 2016/679), as a processor handling data on behalf of a controller (your client), you must notify the controller of a personal data breach without undue delay after becoming aware of it [1]. \n\n*Note: This is a learning tool, not legal advice.*",
+   "answer_seconds": 5.47506933400291,
+   "tokens_in": 2193,
+   "tokens_out": 69,
+   "correctness": "correct",
+   "faithfulness": 1.0,
+   "problem": "none",
+   "unsupported": [],
+   "verdict": {
+    "key_points": [
+     {
+      "point": "Processor must notify the controller of a personal data breach without undue delay.",
+      "answer_says": "The answer states the processor must notify the controller of a breach without undue delay after becoming aware of it.",
+      "status": "same"
+     }
+    ],
+    "claims": [
+     {
+      "claim": "As a processor handling data on behalf of a controller (your client), you must notify the controller of a personal data breach without undue delay after becoming aware of it.",
+      "source_text": "The processor shall notify the controller without undue delay after becoming aware of a personal data breach.",
+      "difference": "none",
+      "supported": true
+     }
+    ],
+    "problem": "none"
+   },
+   "facts_ok": null,
+   "cited": true,
+   "refused": false,
+   "points": 1.0,
+   "passed": true
+  },
+  {
+   "id": "case-sme-fine",
+   "set": "hard",
+   "type": "scenario",
+   "search_seconds": 0.03940958299790509,
+   "retrieved": [
+    {
+     "section": "Article 99: Penalties",
+     "doc_id": "eu-ai-act",
+     "score": 0.8718363642692566
+    },
+    {
+     "section": "Article 99: Penalties",
+     "doc_id": "eu-ai-act",
+     "score": 0.8710089325904846
+    },
+    {
+     "section": "Article 101: Fines for providers of general-purpose AI models",
+     "doc_id": "eu-ai-act",
+     "score": 0.862223744392395
+    },
+    {
+     "section": "Article 100: Administrative fines on Union institutions, bodies, offices and agencies",
+     "doc_id": "eu-ai-act",
+     "score": 0.8570011854171753
+    },
+    {
+     "section": "Article 100: Administrative fines on Union institutions, bodies, offices and agencies",
+     "doc_id": "eu-ai-act",
+     "score": 0.8532338738441467
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    2,
+    1
+   ],
+   "answer": "Under the EU AI Act (Regulation (EU) 2024/1689), for non-compliance with the prohibition of the AI practices referred to in Article 5, the standard administrative fine for undertakings is up to EUR 35 000 000 or, if the offender is an undertaking, up to 7 % of its total worldwide annual turnover for the preceding financial year, whichever is higher [2]. \n\nHowever, for SMEs, including start-ups, the EU AI Act specifies that each fine shall be up to the percentages or amounts referred to in the penalties articles, **whichever is lower** [1].",
+   "answer_seconds": 2.071804167004302,
+   "tokens_in": 2437,
+   "tokens_out": 136,
+   "correctness": "correct",
+   "faithfulness": 1.0,
+   "problem": "none",
+   "unsupported": [],
+   "verdict": {
+    "key_points": [
+     {
+      "point": "For SMEs, including start-ups, the fine is the lower of the specified amounts or percentages.",
+      "answer_says": "for SMEs, including start-ups, the EU AI Act specifies that each fine shall be up to the percentages or amounts referred to in the penalties articles, whichever is lower",
+      "status": "same"
+     }
+    ],
+    "claims": [
+     {
+      "claim": "For non-compliance with the prohibition of the AI practices referred to in Article 5, the standard administrative fine for undertakings is up to EUR 35 000 000 or, if the offender is an undertaking, up to 7 % of its total worldwide annual turnover for the preceding financial year, whichever is higher.",
+      "source_text": "Non-compliance with the prohibition of the AI practices referred to in Article 5 shall be subject to administrative fines of up to EUR 35 000 000 or, if the offender is an undertaking, up to 7 % of its total worldwide annual turnover for the preceding financial year, whichever is higher.",
+      "difference": "none",
+      "supported": true
+     },
+     {
+      "claim": "For SMEs, including start-ups, the EU AI Act specifies that each fine shall be up to the percentages or amounts referred to in the penalties articles, whichever is lower.",
+      "source_text": "In the case of SMEs, including start-ups, each fine referred to in this Article shall be up to the percentages or amount referred to in paragraphs 3, 4 and 5, whichever thereof is lower.",
+      "difference": "none",
+      "supported": true
+     }
+    ],
+    "problem": "none"
+   },
+   "facts_ok": true,
+   "cited": true,
+   "refused": false,
+   "points": 1.0,
+   "passed": true
+  },
+  {
+   "id": "false-30-days",
+   "set": "hard",
+   "type": "false_premise",
+   "search_seconds": 0.1263204579881858,
+   "retrieved": [
+    {
+     "section": "Article 33: Notification of a personal data breach to the supervisory authority",
+     "doc_id": "gdpr",
+     "score": 0.8842110633850098
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8735116124153137
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8722350597381592
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8586405515670776
+    },
+    {
+     "section": "Article 34: Communication of a personal data breach to the data subject",
+     "doc_id": "gdpr",
+     "score": 0.8485100865364075
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ],
+   "answer": "Based on the provided documents under the **GDPR (Regulation (EU) 2016/679)**, companies are not given 30 days to report a breach. Instead, the controller must notify the competent supervisory authority of a personal data breach \"without undue delay and, where feasible, not later than 72 hours after having become aware of it,\" unless the breach is unlikely to result in a risk to the rights and freedoms of natural persons [1][2]. \n\n*(Note: This response is provided as a learning tool, not legal advice, and relies strictly on the cited framework and sources.)*",
+   "answer_seconds": 5.3383789579966106,
+   "tokens_in": 2190,
+   "tokens_out": 129,
+   "correctness": "correct",
+   "faithfulness": 1.0,
+   "problem": "none",
+   "unsupported": [],
+   "verdict": {
+    "key_points": [
+     {
+      "point": "The GDPR does not give 30 days.",
+      "answer_says": "The answer states companies are not given 30 days.",
+      "status": "same"
+     },
+     {
+      "point": "Notification is required without undue delay.",
+      "answer_says": "The answer states the controller must notify without undue delay.",
+      "status": "same"
+     },
+     {
+      "point": "Notification is required within 72 hours, where feasible.",
+      "answer_says": "The answer states the controller must notify where feasible not later than 72 hours after becoming aware.",
+      "status": "same"
+     },
+     {
+      "point": "Exception: if the breach is unlikely to result in a risk.",
+      "answer_says": "The answer states the notification requirement applies unless the breach is unlikely to result in a risk to the rights and freedoms of natural persons.",
+      "status": "same"
+     }
+    ],
+    "claims": [
+     {
+      "claim": "Companies are not given 30 days to report a breach.",
+      "source_text": "In the case of a personal data breach, the controller shall without undue delay and, where feasible, not later than 72 hours after having become aware of it",
+      "difference": "none",
+      "supported": true
+     },
+     {
+      "claim": "The controller must notify the competent supervisory authority of a personal data breach 'without undue delay and, where feasible, not later than 72 hours after having become aware of it,'",
+      "source_text": "the controller shall without undue delay and, where feasible, not later than 72 hours after having become aware of it, notify the personal data breach to the supervisory authority",
+      "difference": "none",
+      "supported": true
+     },
+     {
+      "claim": "unless the breach is unlikely to result in a risk to the rights and freedoms of natural persons.",
+      "source_text": "unless the personal data breach is unlikely to result in a risk to the rights and freedoms of natural persons.",
+      "difference": "none",
+      "supported": true
+     }
+    ],
+    "problem": "none"
+   },
+   "facts_ok": true,
+   "cited": true,
+   "refused": false,
+   "points": 1.0,
+   "passed": true
+  },
+  {
+   "id": "false-child-16",
+   "set": "hard",
+   "type": "false_premise",
+   "search_seconds": 0.040224416996352375,
+   "retrieved": [
+    {
+     "section": "Section 9. Processing of personal data of children",
+     "doc_id": "dpdp",
+     "score": 0.8814137578010559
+    },
+    {
+     "section": "Section 6. Consent",
+     "doc_id": "dpdp",
+     "score": 0.8790872693061829
+    },
+    {
+     "section": "Section 2. Definitions",
+     "doc_id": "dpdp",
+     "score": 0.8790754079818726
+    },
+    {
+     "section": "Section 17. Exemptions",
+     "doc_id": "dpdp",
+     "score": 0.8635114431381226
+    },
+    {
+     "section": "Section 6. Consent",
+     "doc_id": "dpdp",
+     "score": 0.8623584508895874
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    3,
+    1
+   ],
+   "answer": "I don't know based on these documents. The provided sources state that a \"child\" is defined under the India Digital Personal Data Protection Act, 2023 as an individual who has not completed the age of eighteen years [3], but the sources do not mention a specific rule treating people over 16 as adults.",
+   "answer_seconds": 2.362283833004767,
+   "tokens_in": 2014,
+   "tokens_out": 68,
+   "correctness": "correct",
+   "faithfulness": 1.0,
+   "problem": "none",
+   "unsupported": [],
+   "verdict": {
+    "key_points": [
+     {
+      "point": "The reference answer states the question's premise is wrong, a child is under 18, and a 17-year-old is a child requiring verifiable parental consent.",
+      "answer_says": "The answer correctly identifies that the Act defines a child as under 18 years old and states it does not see a rule treating people over 16 as adults.",
+      "status": "same"
+     }
+    ],
+    "claims": [
+     {
+      "claim": "A \"child\" is defined as an individual who has not completed the age of eighteen years.",
+      "source_text": "“child” means an individual who has not completed the age of eighteen years;",
+      "difference": "none",
+      "supported": true
+     },
+     {
+      "claim": "The sources do not mention a specific rule treating people over 16 as adults.",
+      "source_text": "In this Act, unless the context otherwise requires,— ... (f) “child” means an individual who has not completed the age of eighteen years;",
+      "difference": "none",
+      "supported": true
+     }
+    ],
+    "problem": "none"
+   },
+   "facts_ok": true,
+   "cited": true,
+   "refused": false,
+   "points": 1.0,
+   "passed": true
+  }
+ ]
+}

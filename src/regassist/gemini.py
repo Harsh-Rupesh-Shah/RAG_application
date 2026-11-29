@@ -50,10 +50,25 @@ def embed(client: genai.Client, model: str, texts: list[str]) -> list[list[float
     return vectors
 
 
+def query_text(question: str) -> str:
+    # query format that gemini-embedding-2 expects, matching the document format in chunk.py
+    return f"task: question answering | query: {question}"
+
+
 def embed_query(client: genai.Client, model: str, question: str) -> list[float]:
-    return embed(client, model, [f"task: question answering | query: {question}"])[0]
+    return embed(client, model, [query_text(question)])[0]
 
 
-def generate(client: genai.Client, model: str, system: str, prompt: str):
+def generate(client: genai.Client, model: str, system: str, prompt: str, schema=None):
+    """Returns the response and how long the successful call took, without retry waits."""
     config = types.GenerateContentConfig(system_instruction=system)
-    return with_retry(lambda: client.models.generate_content(model=model, contents=prompt, config=config))
+    if schema:  # force JSON that matches a pydantic model
+        config.response_mime_type = "application/json"
+        config.response_schema = schema
+
+    def call():
+        started = time.monotonic()
+        response = client.models.generate_content(model=model, contents=prompt, config=config)
+        return response, time.monotonic() - started
+
+    return with_retry(call)

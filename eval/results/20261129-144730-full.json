@@ -1,0 +1,198 @@
+{
+ "config": {
+  "chunks": 795,
+  "chunk_words": 300,
+  "overlap_words": 50,
+  "top_k": 5,
+  "embedding_model": "gemini-embedding-2",
+  "dimensions": 768,
+  "answer_model": "gemini-3.5-flash-lite",
+  "judge_model": "gemini-3.5-flash-lite"
+ },
+ "summary": {
+  "questions": 3,
+  "retrieval": {
+   "all": {
+    "n": 3,
+    "hit": 1.0,
+    "recall": 1.0,
+    "complete": 1.0,
+    "rr": 0.7333333333333334,
+    "deep_recall": 1.0
+   },
+   "single": {
+    "n": 3,
+    "hit": 1.0,
+    "recall": 1.0,
+    "complete": 1.0,
+    "rr": 0.7333333333333334,
+    "deep_recall": 1.0
+   }
+  },
+  "ann_overlap": 1.0,
+  "search_ms_median": 50.72020798979793,
+  "answers": {
+   "correctness_answerable": 1.0,
+   "correctness_unanswerable": null,
+   "faithfulness": 1.0,
+   "false_refusals": 0,
+   "answerable": 3,
+   "unanswerable": 0,
+   "tokens_in": 2268.0,
+   "tokens_out": 184.33333333333334,
+   "answer_seconds_median": 1.7197804169991286
+  }
+ },
+ "rows": [
+  {
+   "id": "ai-definition",
+   "type": "single",
+   "search_seconds": 0.07305416699091438,
+   "retrieved": [
+    {
+     "section": "Article 3: Definitions",
+     "doc_id": "eu-ai-act",
+     "score": 0.9018369913101196
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8995246887207031
+    },
+    {
+     "section": "Article 3: Definitions",
+     "doc_id": "eu-ai-act",
+     "score": 0.8836498260498047
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8824909925460815
+    },
+    {
+     "section": "Article 3: Definitions",
+     "doc_id": "eu-ai-act",
+     "score": 0.8823341131210327
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ],
+   "answer": "Under the **EU AI Act** (Regulation (EU) 2024/1689), an \"AI system\" is defined as:\n\n* A machine-based system designed to operate with varying levels of autonomy [1][2][4].\n* A system that may exhibit adaptiveness after deployment [1][4].\n* A system that, for explicit or implicit objectives, infers from the input it receives how to generate outputs—such as predictions, content, recommendations, or decisions—that can influence physical or virtual environments [1][2].",
+   "answer_seconds": 1.8661737499933224,
+   "tokens_in": 2422,
+   "tokens_out": 117,
+   "refused": false,
+   "correctness": "correct",
+   "faithfulness": 1.0,
+   "problem": "none",
+   "unsupported": []
+  },
+  {
+   "id": "ai-literacy",
+   "type": "single",
+   "search_seconds": 0.04404354200232774,
+   "retrieved": [
+    {
+     "section": "Article 4: AI literacy",
+     "doc_id": "eu-ai-act",
+     "score": 0.9181411266326904
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.9072525501251221
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.9006957411766052
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8696398735046387
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8665133714675903
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ],
+   "answer": "Based on the EU AI Act (Regulation (EU) 2024/1689), providers and deployers of AI systems must take measures to ensure, to their best extent, a sufficient level of AI literacy for their staff and other persons dealing with the operation and use of AI systems on their behalf [1]. \n\nThese measures must take into account:\n* Their technical knowledge, experience, education, and training [1].\n* The context in which the AI systems are to be used [1].\n* The persons or groups of persons on whom the AI systems are to be used [1].\n\nAdditionally, according to the preamble:\n* AI literacy should equip providers, deployers, and affected persons with the notions necessary to make informed decisions regarding AI systems [2]. These notions may include understanding technical elements during development, measures to apply during use, ways to interpret AI output, and how AI-assisted decisions impact affected persons [2].\n* It should provide all relevant actors in the AI value chain with the insights required to ensure appropriate compliance and correct enforcement [2].\n* The European Artificial Intelligence Board (the Board) should support the Commission in promoting AI literacy tools, public awareness, and understanding of benefits, risks, safeguards, rights, and obligations [2][3].\n* The Commission and Member States, in cooperation with relevant stakeholders, should facilitate the drawing up of voluntary codes of conduct to advance AI literacy among persons dealing with the development, operation, and use of AI [3].\n\n*(This is a learning tool, not legal advice.)*",
+   "answer_seconds": 1.5846547499968437,
+   "tokens_in": 2020,
+   "tokens_out": 323,
+   "refused": false,
+   "correctness": "correct",
+   "faithfulness": 1.0,
+   "problem": "none",
+   "unsupported": []
+  },
+  {
+   "id": "ai-rbi-offences",
+   "type": "single",
+   "search_seconds": 0.05072020798979793,
+   "retrieved": [
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.9059206247329712
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.9035593271255493
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.890641450881958
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8884460926055908
+    },
+    {
+     "section": "Article 5: Prohibited AI practices",
+     "doc_id": "eu-ai-act",
+     "score": 0.8826417922973633
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 0.2,
+   "deep_recall": 1.0,
+   "ranks": [
+    5
+   ],
+   "answer": "Under the EU AI Act, \"real-time\" remote biometric identification systems in publicly accessible spaces may be used to locate or identify a person suspected of having committed a criminal offence for the purpose of conducting a criminal investigation, prosecution, or executing a criminal penalty, provided the offence is:\n- Referred to in Annex II [5]; and\n- Punishable in the Member State concerned by a custodial sentence or a detention order for a maximum period of at least four years [2][5].\n\n*Note: This is a learning tool, not legal advice.*",
+   "answer_seconds": 1.7197804169991286,
+   "tokens_in": 2362,
+   "tokens_out": 113,
+   "refused": false,
+   "correctness": "correct",
+   "faithfulness": 1.0,
+   "problem": "none",
+   "unsupported": []
+  }
+ ]
+}

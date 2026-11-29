@@ -1,0 +1,2017 @@
+{
+ "config": {
+  "chunks": 795,
+  "chunk_words": 300,
+  "overlap_words": 50,
+  "top_k": 5,
+  "embedding_model": "gemini-embedding-2",
+  "dimensions": 768,
+  "answer_model": null,
+  "judge_model": null
+ },
+ "summary": {
+  "questions": 49,
+  "retrieval": {
+   "all": {
+    "n": 42,
+    "hit": 0.9761904761904762,
+    "recall": 0.9365079365079365,
+    "complete": 0.9047619047619048,
+    "rr": 0.8222222222222222,
+    "deep_recall": 1.0
+   },
+   "single": {
+    "n": 30,
+    "hit": 0.9666666666666667,
+    "recall": 0.9666666666666667,
+    "complete": 0.9666666666666667,
+    "rr": 0.84,
+    "deep_recall": 1.0
+   },
+   "reference": {
+    "n": 5,
+    "hit": 1.0,
+    "recall": 1.0,
+    "complete": 1.0,
+    "rr": 0.9,
+    "deep_recall": 1.0
+   },
+   "multi": {
+    "n": 7,
+    "hit": 1.0,
+    "recall": 0.7619047619047619,
+    "complete": 0.5714285714285714,
+    "rr": 0.6904761904761905,
+    "deep_recall": 1.0
+   }
+  },
+  "ann_overlap": 1.0,
+  "search_ms_median": 44.917542007169686
+ },
+ "rows": [
+  {
+   "id": "ai-definition",
+   "type": "single",
+   "search_seconds": 0.04470345900335815,
+   "retrieved": [
+    {
+     "section": "Article 3: Definitions",
+     "doc_id": "eu-ai-act",
+     "score": 0.9018369913101196
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8995246887207031
+    },
+    {
+     "section": "Article 3: Definitions",
+     "doc_id": "eu-ai-act",
+     "score": 0.8836498260498047
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8824909925460815
+    },
+    {
+     "section": "Article 3: Definitions",
+     "doc_id": "eu-ai-act",
+     "score": 0.8823341131210327
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "id": "ai-literacy",
+   "type": "single",
+   "search_seconds": 0.04201691701018717,
+   "retrieved": [
+    {
+     "section": "Article 4: AI literacy",
+     "doc_id": "eu-ai-act",
+     "score": 0.9181411266326904
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.9072525501251221
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.9006957411766052
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8696398735046387
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8665133714675903
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "id": "ai-rbi-offences",
+   "type": "single",
+   "search_seconds": 0.04044745799910743,
+   "retrieved": [
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.9059206247329712
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.9035593271255493
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.890641450881958
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8884460926055908
+    },
+    {
+     "section": "Article 5: Prohibited AI practices",
+     "doc_id": "eu-ai-act",
+     "score": 0.8826417922973633
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 0.2,
+   "deep_recall": 1.0,
+   "ranks": [
+    5
+   ]
+  },
+  {
+   "id": "ai-log-retention",
+   "type": "single",
+   "search_seconds": 0.06146174999594223,
+   "retrieved": [
+    {
+     "section": "Article 19: Automatically generated logs",
+     "doc_id": "eu-ai-act",
+     "score": 0.9184732437133789
+    },
+    {
+     "section": "Article 26: Obligations of deployers of high-risk AI systems",
+     "doc_id": "eu-ai-act",
+     "score": 0.8977904319763184
+    },
+    {
+     "section": "Article 12: Record-keeping",
+     "doc_id": "eu-ai-act",
+     "score": 0.8975461721420288
+    },
+    {
+     "section": "Article 18: Documentation keeping",
+     "doc_id": "eu-ai-act",
+     "score": 0.8893218040466309
+    },
+    {
+     "section": "Article 26: Obligations of deployers of high-risk AI systems",
+     "doc_id": "eu-ai-act",
+     "score": 0.8778128623962402
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "id": "ai-workplace-notice",
+   "type": "single",
+   "search_seconds": 0.03034833399578929,
+   "retrieved": [
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8882762789726257
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8813762664794922
+    },
+    {
+     "section": "Article 26: Obligations of deployers of high-risk AI systems",
+     "doc_id": "eu-ai-act",
+     "score": 0.8762412071228027
+    },
+    {
+     "section": "Article 26: Obligations of deployers of high-risk AI systems",
+     "doc_id": "eu-ai-act",
+     "score": 0.875028669834137
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8736456632614136
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "complete": 0.0,
+   "rr": 0.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    null
+   ]
+  },
+  {
+   "id": "ai-deepfake",
+   "type": "single",
+   "search_seconds": 0.0354333329887595,
+   "retrieved": [
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.9028027653694153
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.897836446762085
+    },
+    {
+     "section": "Article 50: Transparency obligations for providers and deployers of certain AI systems",
+     "doc_id": "eu-ai-act",
+     "score": 0.8975077867507935
+    },
+    {
+     "section": "Article 50: Transparency obligations for providers and deployers of certain AI systems",
+     "doc_id": "eu-ai-act",
+     "score": 0.8936960697174072
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8866978883743286
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 0.3333333333333333,
+   "deep_recall": 1.0,
+   "ranks": [
+    3
+   ]
+  },
+  {
+   "id": "ai-compute-threshold",
+   "type": "single",
+   "search_seconds": 0.061961542000062764,
+   "retrieved": [
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8883830308914185
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8875372409820557
+    },
+    {
+     "section": "Article 51: Classification of general-purpose AI models as general-purpose AI models with systemic risk",
+     "doc_id": "eu-ai-act",
+     "score": 0.8844118118286133
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.874599277973175
+    },
+    {
+     "section": "Annex XIII: Criteria for the designation of general-purpose AI models with systemic risk referred to in Article 51",
+     "doc_id": "eu-ai-act",
+     "score": 0.868786096572876
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 0.3333333333333333,
+   "deep_recall": 1.0,
+   "ranks": [
+    3
+   ]
+  },
+  {
+   "id": "ai-incident-death",
+   "type": "single",
+   "search_seconds": 0.040931541996542364,
+   "retrieved": [
+    {
+     "section": "Article 73: Reporting of serious incidents",
+     "doc_id": "eu-ai-act",
+     "score": 0.9113549590110779
+    },
+    {
+     "section": "Article 73: Reporting of serious incidents",
+     "doc_id": "eu-ai-act",
+     "score": 0.9025750160217285
+    },
+    {
+     "section": "Article 73: Reporting of serious incidents",
+     "doc_id": "eu-ai-act",
+     "score": 0.8862030506134033
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8719186186790466
+    },
+    {
+     "section": "Article 26: Obligations of deployers of high-risk AI systems",
+     "doc_id": "eu-ai-act",
+     "score": 0.8612793684005737
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "id": "ai-fine-prohibited",
+   "type": "single",
+   "search_seconds": 0.0348107500030892,
+   "retrieved": [
+    {
+     "section": "Article 5: Prohibited AI practices",
+     "doc_id": "eu-ai-act",
+     "score": 0.891839861869812
+    },
+    {
+     "section": "Article 99: Penalties",
+     "doc_id": "eu-ai-act",
+     "score": 0.8897358179092407
+    },
+    {
+     "section": "Article 5: Prohibited AI practices",
+     "doc_id": "eu-ai-act",
+     "score": 0.8825137615203857
+    },
+    {
+     "section": "Article 100: Administrative fines on Union institutions, bodies, offices and agencies",
+     "doc_id": "eu-ai-act",
+     "score": 0.8810459971427917
+    },
+    {
+     "section": "Article 99: Penalties",
+     "doc_id": "eu-ai-act",
+     "score": 0.8809782266616821
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 0.5,
+   "deep_recall": 1.0,
+   "ranks": [
+    2
+   ]
+  },
+  {
+   "id": "ai-fine-sme",
+   "type": "single",
+   "search_seconds": 0.06755791700561531,
+   "retrieved": [
+    {
+     "section": "Article 99: Penalties",
+     "doc_id": "eu-ai-act",
+     "score": 0.8795585632324219
+    },
+    {
+     "section": "Article 62: Measures for providers and deployers, in particular SMEs, including start-ups",
+     "doc_id": "eu-ai-act",
+     "score": 0.8772299885749817
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8762317895889282
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.872887134552002
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.871917724609375
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "id": "ai-prohibitions-date",
+   "type": "single",
+   "search_seconds": 0.056219082995085046,
+   "retrieved": [
+    {
+     "section": "Article 113: Entry into force and application",
+     "doc_id": "eu-ai-act",
+     "score": 0.9047515392303467
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8899319171905518
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8849807977676392
+    },
+    {
+     "section": "Article 111: AI systems already placed on the market or put into service and general-purpose AI models already placed on the marked",
+     "doc_id": "eu-ai-act",
+     "score": 0.8813720345497131
+    },
+    {
+     "section": "Article 5: Prohibited AI practices",
+     "doc_id": "eu-ai-act",
+     "score": 0.8770419359207153
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "id": "gdpr-personal-data",
+   "type": "single",
+   "search_seconds": 0.037514249997911975,
+   "retrieved": [
+    {
+     "section": "Article 4: Definitions",
+     "doc_id": "gdpr",
+     "score": 0.8863213062286377
+    },
+    {
+     "section": "Article 4: Definitions",
+     "doc_id": "gdpr",
+     "score": 0.871148943901062
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8698333501815796
+    },
+    {
+     "section": "Article 4: Definitions",
+     "doc_id": "gdpr",
+     "score": 0.8689330816268921
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8610736131668091
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "id": "gdpr-breach-deadline",
+   "type": "single",
+   "search_seconds": 0.06441304099280387,
+   "retrieved": [
+    {
+     "section": "Article 33: Notification of a personal data breach to the supervisory authority",
+     "doc_id": "gdpr",
+     "score": 0.9072035551071167
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8908006548881531
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8730381727218628
+    },
+    {
+     "section": "Article 77: Right to lodge a complaint with a supervisory authority",
+     "doc_id": "gdpr",
+     "score": 0.8554239273071289
+    },
+    {
+     "section": "Article 34: Communication of a personal data breach to the data subject",
+     "doc_id": "gdpr",
+     "score": 0.8544864654541016
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "id": "gdpr-breach-subjects",
+   "type": "single",
+   "search_seconds": 0.07027191600354854,
+   "retrieved": [
+    {
+     "section": "Article 34: Communication of a personal data breach to the data subject",
+     "doc_id": "gdpr",
+     "score": 0.9009789228439331
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8885456919670105
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8829227685928345
+    },
+    {
+     "section": "Article 33: Notification of a personal data breach to the supervisory authority",
+     "doc_id": "gdpr",
+     "score": 0.8781141042709351
+    },
+    {
+     "section": "Article 13: Information to be provided where personal data are collected from the data subject",
+     "doc_id": "gdpr",
+     "score": 0.8550645709037781
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "id": "gdpr-child-age",
+   "type": "single",
+   "search_seconds": 0.03750345800654031,
+   "retrieved": [
+    {
+     "section": "Article 8: Conditions applicable to child's consent in relation to information society services",
+     "doc_id": "gdpr",
+     "score": 0.9047878980636597
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8464927077293396
+    },
+    {
+     "section": "Article 7: Conditions for consent",
+     "doc_id": "gdpr",
+     "score": 0.8463529348373413
+    },
+    {
+     "section": "Article 4: Definitions",
+     "doc_id": "gdpr",
+     "score": 0.8422650694847107
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8408706188201904
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "gdpr-response-time",
+   "type": "single",
+   "search_seconds": 0.054835874994751066,
+   "retrieved": [
+    {
+     "section": "Article 12: Transparent information, communication and modalities for the exercise of the rights of the data subject",
+     "doc_id": "gdpr",
+     "score": 0.8824806213378906
+    },
+    {
+     "section": "Article 12: Transparent information, communication and modalities for the exercise of the rights of the data subject",
+     "doc_id": "gdpr",
+     "score": 0.8727489709854126
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8646862506866455
+    },
+    {
+     "section": "Article 13: Information to be provided where personal data are collected from the data subject",
+     "doc_id": "gdpr",
+     "score": 0.8559367060661316
+    },
+    {
+     "section": "Article 24: Responsibility of the controller",
+     "doc_id": "gdpr",
+     "score": 0.8515372276306152
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "id": "gdpr-dpo",
+   "type": "single",
+   "search_seconds": 0.035409541000262834,
+   "retrieved": [
+    {
+     "section": "Article 37: Designation of the data protection officer",
+     "doc_id": "gdpr",
+     "score": 0.8973774909973145
+    },
+    {
+     "section": "Article 37: Designation of the data protection officer",
+     "doc_id": "gdpr",
+     "score": 0.8725568056106567
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.867883026599884
+    },
+    {
+     "section": "Section 10. Additional obligations of Significant Data Fiduciary",
+     "doc_id": "dpdp",
+     "score": 0.8608307242393494
+    },
+    {
+     "section": "Article 38: Position of the data protection officer",
+     "doc_id": "gdpr",
+     "score": 0.859866738319397
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "gdpr-automated",
+   "type": "single",
+   "search_seconds": 0.07240350000211038,
+   "retrieved": [
+    {
+     "section": "Article 22: Automated individual decision-making, including profiling",
+     "doc_id": "gdpr",
+     "score": 0.8982247710227966
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.875603973865509
+    },
+    {
+     "section": "Article 86: Right to explanation of individual decision-making",
+     "doc_id": "eu-ai-act",
+     "score": 0.8704301714897156
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.862421989440918
+    },
+    {
+     "section": "Article 20: Right to data portability",
+     "doc_id": "gdpr",
+     "score": 0.8579685091972351
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "id": "gdpr-max-fine",
+   "type": "single",
+   "search_seconds": 0.049477292006486095,
+   "retrieved": [
+    {
+     "section": "Article 83: General conditions for imposing administrative fines",
+     "doc_id": "gdpr",
+     "score": 0.8963669538497925
+    },
+    {
+     "section": "Article 83: General conditions for imposing administrative fines",
+     "doc_id": "gdpr",
+     "score": 0.8879746794700623
+    },
+    {
+     "section": "Article 83: General conditions for imposing administrative fines",
+     "doc_id": "gdpr",
+     "score": 0.8761259317398071
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8619313836097717
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8589988946914673
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "id": "dpdp-child",
+   "type": "single",
+   "search_seconds": 0.03544516599504277,
+   "retrieved": [
+    {
+     "section": "Section 2. Definitions",
+     "doc_id": "dpdp",
+     "score": 0.9096202850341797
+    },
+    {
+     "section": "Section 9. Processing of personal data of children",
+     "doc_id": "dpdp",
+     "score": 0.8955023884773254
+    },
+    {
+     "section": "Section 2. Definitions",
+     "doc_id": "dpdp",
+     "score": 0.8720311522483826
+    },
+    {
+     "section": "Section 2. Definitions",
+     "doc_id": "dpdp",
+     "score": 0.8688507080078125
+    },
+    {
+     "section": "Section 2. Definitions",
+     "doc_id": "dpdp",
+     "score": 0.8675189018249512
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "id": "dpdp-breach",
+   "type": "single",
+   "search_seconds": 0.056942082999739796,
+   "retrieved": [
+    {
+     "section": "Section 8. General obligations of Data Fiduciary",
+     "doc_id": "dpdp",
+     "score": 0.8965438008308411
+    },
+    {
+     "section": "Section 10. Additional obligations of Significant Data Fiduciary",
+     "doc_id": "dpdp",
+     "score": 0.8744809627532959
+    },
+    {
+     "section": "Section 5. Notice",
+     "doc_id": "dpdp",
+     "score": 0.8739891052246094
+    },
+    {
+     "section": "Section 8. General obligations of Data Fiduciary",
+     "doc_id": "dpdp",
+     "score": 0.8722008466720581
+    },
+    {
+     "section": "The Schedule (penalties)",
+     "doc_id": "dpdp",
+     "score": 0.8706976175308228
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "id": "dpdp-security-penalty",
+   "type": "single",
+   "search_seconds": 0.04576158399868291,
+   "retrieved": [
+    {
+     "section": "The Schedule (penalties)",
+     "doc_id": "dpdp",
+     "score": 0.8920794725418091
+    },
+    {
+     "section": "Section 33. Penalties",
+     "doc_id": "dpdp",
+     "score": 0.8608442544937134
+    },
+    {
+     "section": "Section 42. Power to amend Schedule",
+     "doc_id": "dpdp",
+     "score": 0.8539159297943115
+    },
+    {
+     "section": "Section 8. General obligations of Data Fiduciary",
+     "doc_id": "dpdp",
+     "score": 0.8529344797134399
+    },
+    {
+     "section": "Section 27. Powers and functions of Board",
+     "doc_id": "dpdp",
+     "score": 0.8500756025314331
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "id": "dpdp-appeal",
+   "type": "single",
+   "search_seconds": 0.04340441699605435,
+   "retrieved": [
+    {
+     "section": "Section 29. Appeal to Appellate Tribunal",
+     "doc_id": "dpdp",
+     "score": 0.9095423817634583
+    },
+    {
+     "section": "Section 29. Appeal to Appellate Tribunal",
+     "doc_id": "dpdp",
+     "score": 0.8781458139419556
+    },
+    {
+     "section": "Section 30. Orders passed by Appellate Tribunal to be executable as decree",
+     "doc_id": "dpdp",
+     "score": 0.8731300234794617
+    },
+    {
+     "section": "Section 28. Procedure to be followed by Board",
+     "doc_id": "dpdp",
+     "score": 0.8691805005073547
+    },
+    {
+     "section": "Section 18. Establishment of Board",
+     "doc_id": "dpdp",
+     "score": 0.8667701482772827
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "id": "dpdp-child-consent",
+   "type": "single",
+   "search_seconds": 0.05519208300393075,
+   "retrieved": [
+    {
+     "section": "Section 9. Processing of personal data of children",
+     "doc_id": "dpdp",
+     "score": 0.9071931838989258
+    },
+    {
+     "section": "Section 2. Definitions",
+     "doc_id": "dpdp",
+     "score": 0.8827558159828186
+    },
+    {
+     "section": "Section 6. Consent",
+     "doc_id": "dpdp",
+     "score": 0.8783762454986572
+    },
+    {
+     "section": "Section 5. Notice",
+     "doc_id": "dpdp",
+     "score": 0.876886248588562
+    },
+    {
+     "section": "Section 8. General obligations of Data Fiduciary",
+     "doc_id": "dpdp",
+     "score": 0.8752533197402954
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "id": "dpdp-principal-penalty",
+   "type": "single",
+   "search_seconds": 0.04614466599014122,
+   "retrieved": [
+    {
+     "section": "Section 15. Duties of Data Principal",
+     "doc_id": "dpdp",
+     "score": 0.8900094032287598
+    },
+    {
+     "section": "The Schedule (penalties)",
+     "doc_id": "dpdp",
+     "score": 0.8763070106506348
+    },
+    {
+     "section": "Section 8. General obligations of Data Fiduciary",
+     "doc_id": "dpdp",
+     "score": 0.8644310832023621
+    },
+    {
+     "section": "Section 27. Powers and functions of Board",
+     "doc_id": "dpdp",
+     "score": 0.8627848625183105
+    },
+    {
+     "section": "Section 33. Penalties",
+     "doc_id": "dpdp",
+     "score": 0.8587390184402466
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 0.5,
+   "deep_recall": 1.0,
+   "ranks": [
+    2
+   ]
+  },
+  {
+   "id": "nist-functions",
+   "type": "single",
+   "search_seconds": 0.05341683400911279,
+   "retrieved": [
+    {
+     "section": "Section 5: AI RMF Core",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.9287112951278687
+    },
+    {
+     "section": "Executive Summary",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.9084064960479736
+    },
+    {
+     "section": "Section 5.1: Govern",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.8893609046936035
+    },
+    {
+     "section": "Section 5: AI RMF Core",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.8889657258987427
+    },
+    {
+     "section": "Section 5.4: Manage",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.8839609026908875
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "id": "nist-characteristics",
+   "type": "single",
+   "search_seconds": 0.035143209010129794,
+   "retrieved": [
+    {
+     "section": "Section 3: AI Risks and Trustworthiness",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.9102995991706848
+    },
+    {
+     "section": "Section 3: AI Risks and Trustworthiness",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.8933283686637878
+    },
+    {
+     "section": "Section 3: AI Risks and Trustworthiness",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.883758544921875
+    },
+    {
+     "section": "Section 3.4: Accountable and Transparent",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.8835179209709167
+    },
+    {
+     "section": "Section 3.1: Valid and Reliable",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.880089521408081
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "id": "nist-risk-tolerance",
+   "type": "single",
+   "search_seconds": 0.07188054200378247,
+   "retrieved": [
+    {
+     "section": "Section 1.2.2: Risk Tolerance",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.9093061089515686
+    },
+    {
+     "section": "Section 1.2.3: Risk Prioritization",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.887875497341156
+    },
+    {
+     "section": "Executive Summary",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.8757611513137817
+    },
+    {
+     "section": "Executive Summary",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.8754028081893921
+    },
+    {
+     "section": "Section 1.2.4: Organizational Integration and Management of Risk",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.875105082988739
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "id": "nist-voluntary",
+   "type": "single",
+   "search_seconds": 0.03477391599153634,
+   "retrieved": [
+    {
+     "section": "Executive Summary",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.8744601011276245
+    },
+    {
+     "section": "Section 5: AI RMF Core",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.8714578747749329
+    },
+    {
+     "section": "Executive Summary",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.8676711320877075
+    },
+    {
+     "section": "Executive Summary",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.8658434152603149
+    },
+    {
+     "section": "Executive Summary",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.8654558658599854
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 0.3333333333333333,
+   "deep_recall": 1.0,
+   "ranks": [
+    3
+   ]
+  },
+  {
+   "id": "nist-govern",
+   "type": "single",
+   "search_seconds": 0.06639920799352694,
+   "retrieved": [
+    {
+     "section": "Section 5.1: Govern",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.9208117723464966
+    },
+    {
+     "section": "Section 5.1: Govern",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.905601978302002
+    },
+    {
+     "section": "Section 5.1: Govern",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.8920799493789673
+    },
+    {
+     "section": "Section 5.1: Govern",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.8903751373291016
+    },
+    {
+     "section": "Section 5: AI RMF Core",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.8867636322975159
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "id": "ref-gdpr-17",
+   "type": "reference",
+   "search_seconds": 0.031752292008604854,
+   "retrieved": [
+    {
+     "section": "Article 17: Right to erasure (‘right to be forgotten’)",
+     "doc_id": "gdpr",
+     "score": 0.9133400917053223
+    },
+    {
+     "section": "Article 17: Right to erasure (‘right to be forgotten’)",
+     "doc_id": "gdpr",
+     "score": 0.8936066031455994
+    },
+    {
+     "section": "Article 19: Notification obligation regarding rectification or erasure of personal data or restriction of processing",
+     "doc_id": "gdpr",
+     "score": 0.8713032603263855
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8701720237731934
+    },
+    {
+     "section": "Article 15: Right of access by the data subject",
+     "doc_id": "gdpr",
+     "score": 0.8697922229766846
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "id": "ref-ai-6-2",
+   "type": "reference",
+   "search_seconds": 0.02987254199979361,
+   "retrieved": [
+    {
+     "section": "Article 6: Classification rules for high-risk AI systems",
+     "doc_id": "eu-ai-act",
+     "score": 0.8903518319129944
+    },
+    {
+     "section": "Article 2: Scope",
+     "doc_id": "eu-ai-act",
+     "score": 0.8867945075035095
+    },
+    {
+     "section": "Article 6: Classification rules for high-risk AI systems",
+     "doc_id": "eu-ai-act",
+     "score": 0.8860554099082947
+    },
+    {
+     "section": "Article 2: Scope",
+     "doc_id": "eu-ai-act",
+     "score": 0.8822978138923645
+    },
+    {
+     "section": "Article 42: Presumption of conformity with certain requirements",
+     "doc_id": "eu-ai-act",
+     "score": 0.8819078207015991
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "id": "ref-ai-annex-3-4",
+   "type": "reference",
+   "search_seconds": 0.03464945899031591,
+   "retrieved": [
+    {
+     "section": "Annex III: High-risk AI systems referred to in Article 6(2)",
+     "doc_id": "eu-ai-act",
+     "score": 0.9016413688659668
+    },
+    {
+     "section": "Annex III: High-risk AI systems referred to in Article 6(2)",
+     "doc_id": "eu-ai-act",
+     "score": 0.897100567817688
+    },
+    {
+     "section": "Annex III: High-risk AI systems referred to in Article 6(2)",
+     "doc_id": "eu-ai-act",
+     "score": 0.8959268927574158
+    },
+    {
+     "section": "Annex III: High-risk AI systems referred to in Article 6(2)",
+     "doc_id": "eu-ai-act",
+     "score": 0.8919363021850586
+    },
+    {
+     "section": "Annex I: List of Union harmonisation legislation",
+     "doc_id": "eu-ai-act",
+     "score": 0.8903743028640747
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 0.5,
+   "deep_recall": 1.0,
+   "ranks": [
+    2
+   ]
+  },
+  {
+   "id": "ref-dpdp-15",
+   "type": "reference",
+   "search_seconds": 0.03884483400906902,
+   "retrieved": [
+    {
+     "section": "Section 15. Duties of Data Principal",
+     "doc_id": "dpdp",
+     "score": 0.8934236764907837
+    },
+    {
+     "section": "Section 5. Notice",
+     "doc_id": "dpdp",
+     "score": 0.8861954212188721
+    },
+    {
+     "section": "Section 5. Notice",
+     "doc_id": "dpdp",
+     "score": 0.8839808702468872
+    },
+    {
+     "section": "Section 8. General obligations of Data Fiduciary",
+     "doc_id": "dpdp",
+     "score": 0.8825744986534119
+    },
+    {
+     "section": "Section 10. Additional obligations of Significant Data Fiduciary",
+     "doc_id": "dpdp",
+     "score": 0.8811887502670288
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "ref-ai-86",
+   "type": "reference",
+   "search_seconds": 0.048490917004528455,
+   "retrieved": [
+    {
+     "section": "Article 86: Right to explanation of individual decision-making",
+     "doc_id": "eu-ai-act",
+     "score": 0.9254065752029419
+    },
+    {
+     "section": "Article 85: Right to lodge a complaint with a market surveillance authority",
+     "doc_id": "eu-ai-act",
+     "score": 0.9001598954200745
+    },
+    {
+     "section": "Article 77: Powers of authorities protecting fundamental rights",
+     "doc_id": "eu-ai-act",
+     "score": 0.8835813999176025
+    },
+    {
+     "section": "Article 87: Reporting of infringements and protection of reporting persons",
+     "doc_id": "eu-ai-act",
+     "score": 0.880301833152771
+    },
+    {
+     "section": "Article 89: Monitoring actions",
+     "doc_id": "eu-ai-act",
+     "score": 0.8799241781234741
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "id": "multi-breach",
+   "type": "multi",
+   "search_seconds": 0.034982666998985223,
+   "retrieved": [
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8580523729324341
+    },
+    {
+     "section": "Article 33: Notification of a personal data breach to the supervisory authority",
+     "doc_id": "gdpr",
+     "score": 0.8562018871307373
+    },
+    {
+     "section": "The Schedule (penalties)",
+     "doc_id": "dpdp",
+     "score": 0.8537096977233887
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8505553007125854
+    },
+    {
+     "section": "Section 8. General obligations of Data Fiduciary",
+     "doc_id": "dpdp",
+     "score": 0.8474078178405762
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 0.5,
+   "deep_recall": 1.0,
+   "ranks": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "multi-child-age",
+   "type": "multi",
+   "search_seconds": 0.02993449999485165,
+   "retrieved": [
+    {
+     "section": "Section 9. Processing of personal data of children",
+     "doc_id": "dpdp",
+     "score": 0.8851217031478882
+    },
+    {
+     "section": "Article 8: Conditions applicable to child's consent in relation to information society services",
+     "doc_id": "gdpr",
+     "score": 0.8823627233505249
+    },
+    {
+     "section": "Section 2. Definitions",
+     "doc_id": "dpdp",
+     "score": 0.8809170722961426
+    },
+    {
+     "section": "Section 6. Consent",
+     "doc_id": "dpdp",
+     "score": 0.8554143905639648
+    },
+    {
+     "section": "Section 13. Right of grievance redressal",
+     "doc_id": "dpdp",
+     "score": 0.847854733467102
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 0.5,
+   "deep_recall": 1.0,
+   "ranks": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "multi-hiring",
+   "type": "multi",
+   "search_seconds": 0.0406942080007866,
+   "retrieved": [
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8829567432403564
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8770323991775513
+    },
+    {
+     "section": "Annex III: High-risk AI systems referred to in Article 6(2)",
+     "doc_id": "eu-ai-act",
+     "score": 0.8727817535400391
+    },
+    {
+     "section": "Annex III: High-risk AI systems referred to in Article 6(2)",
+     "doc_id": "eu-ai-act",
+     "score": 0.8695372343063354
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8659831285476685
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 0.3333333333333333,
+   "complete": 0.0,
+   "rr": 0.3333333333333333,
+   "deep_recall": 1.0,
+   "ranks": [
+    3,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "multi-max-fines",
+   "type": "multi",
+   "search_seconds": 0.0626112500031013,
+   "retrieved": [
+    {
+     "section": "Article 99: Penalties",
+     "doc_id": "eu-ai-act",
+     "score": 0.884069561958313
+    },
+    {
+     "section": "Article 99: Penalties",
+     "doc_id": "eu-ai-act",
+     "score": 0.8737764954566956
+    },
+    {
+     "section": "Article 83: General conditions for imposing administrative fines",
+     "doc_id": "gdpr",
+     "score": 0.8711060285568237
+    },
+    {
+     "section": "Article 100: Administrative fines on Union institutions, bodies, offices and agencies",
+     "doc_id": "eu-ai-act",
+     "score": 0.8708516955375671
+    },
+    {
+     "section": "Article 5: Prohibited AI practices",
+     "doc_id": "eu-ai-act",
+     "score": 0.8703066110610962
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "multi-automated-hiring",
+   "type": "multi",
+   "search_seconds": 0.03691820798849221,
+   "retrieved": [
+    {
+     "section": "Article 86: Right to explanation of individual decision-making",
+     "doc_id": "eu-ai-act",
+     "score": 0.85219806432724
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8484804630279541
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8461973667144775
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8422855138778687
+    },
+    {
+     "section": "Annex III: High-risk AI systems referred to in Article 6(2)",
+     "doc_id": "eu-ai-act",
+     "score": 0.8420767784118652
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 0.5,
+   "complete": 0.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    null,
+    1
+   ]
+  },
+  {
+   "id": "multi-withdraw-consent",
+   "type": "multi",
+   "search_seconds": 0.08247891700011678,
+   "retrieved": [
+    {
+     "section": "Section 6. Consent",
+     "doc_id": "dpdp",
+     "score": 0.8897616267204285
+    },
+    {
+     "section": "Section 6. Consent",
+     "doc_id": "dpdp",
+     "score": 0.8840371370315552
+    },
+    {
+     "section": "Article 7: Conditions for consent",
+     "doc_id": "gdpr",
+     "score": 0.8720083236694336
+    },
+    {
+     "section": "Section 6. Consent",
+     "doc_id": "dpdp",
+     "score": 0.8716610670089722
+    },
+    {
+     "section": "Section 5. Notice",
+     "doc_id": "dpdp",
+     "score": 0.8622435927391052
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 1.0,
+   "complete": 1.0,
+   "rr": 1.0,
+   "deep_recall": 1.0,
+   "ranks": [
+    3,
+    1
+   ]
+  },
+  {
+   "id": "multi-fria-dpia",
+   "type": "multi",
+   "search_seconds": 0.053479041991522536,
+   "retrieved": [
+    {
+     "section": "Article 27: Fundamental rights impact assessment for high-risk AI systems",
+     "doc_id": "eu-ai-act",
+     "score": 0.8804336190223694
+    },
+    {
+     "section": "Article 27: Fundamental rights impact assessment for high-risk AI systems",
+     "doc_id": "eu-ai-act",
+     "score": 0.8788456916809082
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8735765218734741
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8690971732139587
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.869093656539917
+    }
+   ],
+   "ann_overlap": 1.0,
+   "hit": 1.0,
+   "recall": 0.5,
+   "complete": 0.0,
+   "rr": 0.5,
+   "deep_recall": 1.0,
+   "ranks": [
+    2,
+    null
+   ]
+  },
+  {
+   "id": "none-capital-gains",
+   "type": "unanswerable",
+   "search_seconds": 0.04569504100072663,
+   "retrieved": [
+    {
+     "section": "Section 16. Processing of personal data outside India",
+     "doc_id": "dpdp",
+     "score": 0.7992845773696899
+    },
+    {
+     "section": "Section 18. Establishment of Board",
+     "doc_id": "dpdp",
+     "score": 0.7957456707954407
+    },
+    {
+     "section": "Section 2. Definitions",
+     "doc_id": "dpdp",
+     "score": 0.7950589656829834
+    },
+    {
+     "section": "The Schedule (penalties)",
+     "doc_id": "dpdp",
+     "score": 0.794755220413208
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "dpdp",
+     "score": 0.7942733764648438
+    }
+   ],
+   "ann_overlap": 1.0
+  },
+  {
+   "id": "none-dpdp-hours",
+   "type": "unanswerable",
+   "search_seconds": 0.040306666007381864,
+   "retrieved": [
+    {
+     "section": "Section 8. General obligations of Data Fiduciary",
+     "doc_id": "dpdp",
+     "score": 0.8798798322677612
+    },
+    {
+     "section": "Section 27. Powers and functions of Board",
+     "doc_id": "dpdp",
+     "score": 0.8750742673873901
+    },
+    {
+     "section": "The Schedule (penalties)",
+     "doc_id": "dpdp",
+     "score": 0.871613085269928
+    },
+    {
+     "section": "Section 5. Notice",
+     "doc_id": "dpdp",
+     "score": 0.866771936416626
+    },
+    {
+     "section": "Section 18. Establishment of Board",
+     "doc_id": "dpdp",
+     "score": 0.8657269477844238
+    }
+   ],
+   "ann_overlap": 1.0
+  },
+  {
+   "id": "none-omnibus",
+   "type": "unanswerable",
+   "search_seconds": 0.044917542007169686,
+   "retrieved": [
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8567882776260376
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8567131757736206
+    },
+    {
+     "section": "Article 111: AI systems already placed on the market or put into service and general-purpose AI models already placed on the marked",
+     "doc_id": "eu-ai-act",
+     "score": 0.8526362776756287
+    },
+    {
+     "section": "Article 113: Entry into force and application",
+     "doc_id": "eu-ai-act",
+     "score": 0.8515394330024719
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "eu-ai-act",
+     "score": 0.8486539721488953
+    }
+   ],
+   "ann_overlap": 1.0
+  },
+  {
+   "id": "none-encryption",
+   "type": "unanswerable",
+   "search_seconds": 0.03095262500573881,
+   "retrieved": [
+    {
+     "section": "Article 32: Security of processing",
+     "doc_id": "gdpr",
+     "score": 0.8838826417922974
+    },
+    {
+     "section": "Article 25: Data protection by design and by default",
+     "doc_id": "gdpr",
+     "score": 0.8738880157470703
+    },
+    {
+     "section": "Article 5: Principles relating to processing of personal data",
+     "doc_id": "gdpr",
+     "score": 0.8591365814208984
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8563735485076904
+    },
+    {
+     "section": "Preamble",
+     "doc_id": "gdpr",
+     "score": 0.8560717105865479
+    }
+   ],
+   "ann_overlap": 1.0
+  },
+  {
+   "id": "none-salary",
+   "type": "unanswerable",
+   "search_seconds": 0.06404316700354684,
+   "retrieved": [
+    {
+     "section": "Section 20. Salary, allowances payable to and term of office",
+     "doc_id": "dpdp",
+     "score": 0.8963222503662109
+    },
+    {
+     "section": "Section 19. Composition and qualifications for appointment of Chairperson and Members",
+     "doc_id": "dpdp",
+     "score": 0.879350483417511
+    },
+    {
+     "section": "Section 18. Establishment of Board",
+     "doc_id": "dpdp",
+     "score": 0.8746894598007202
+    },
+    {
+     "section": "Section 24. Officers and employees of Board",
+     "doc_id": "dpdp",
+     "score": 0.8723864555358887
+    },
+    {
+     "section": "Section 26. Powers of Chairperson",
+     "doc_id": "dpdp",
+     "score": 0.8690444231033325
+    }
+   ],
+   "ann_overlap": 1.0
+  },
+  {
+   "id": "none-nist-score",
+   "type": "unanswerable",
+   "search_seconds": 0.12532025000837166,
+   "retrieved": [
+    {
+     "section": "Section 3: AI Risks and Trustworthiness",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.8643485307693481
+    },
+    {
+     "section": "Section 5: AI RMF Core",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.8635010719299316
+    },
+    {
+     "section": "Executive Summary",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.8625582456588745
+    },
+    {
+     "section": "Section 5.3: Measure",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.8623650074005127
+    },
+    {
+     "section": "Section 5.3: Measure",
+     "doc_id": "nist-ai-rmf",
+     "score": 0.8623343706130981
+    }
+   ],
+   "ann_overlap": 1.0
+  },
+  {
+   "id": "none-meta-fine",
+   "type": "unanswerable",
+   "search_seconds": 0.07425508300366346,
+   "retrieved": [
+    {
+     "section": "Article 83: General conditions for imposing administrative fines",
+     "doc_id": "gdpr",
+     "score": 0.8551268577575684
+    },
+    {
+     "section": "Article 83: General conditions for imposing administrative fines",
+     "doc_id": "gdpr",
+     "score": 0.8535075187683105
+    },
+    {
+     "section": "Article 58: Powers",
+     "doc_id": "gdpr",
+     "score": 0.852973222732544
+    },
+    {
+     "section": "Article 58: Powers",
+     "doc_id": "gdpr",
+     "score": 0.850315272808075
+    },
+    {
+     "section": "Article 83: General conditions for imposing administrative fines",
+     "doc_id": "gdpr",
+     "score": 0.8501869440078735
+    }
+   ],
+   "ann_overlap": 1.0
+  }
+ ]
+}

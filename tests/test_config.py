@@ -10,6 +10,7 @@ def test_environment_overrides_defaults(monkeypatch):
     settings = get_settings()
     assert settings.gemini_model == "test-model"
     assert settings.embedding_model == "gemini-embedding-2"
+    assert settings.judge_model
 
 
 def test_missing_secret_stops_with_its_name(monkeypatch):

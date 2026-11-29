@@ -1,0 +1,599 @@
+[
+  {
+    "id": "ai-definition",
+    "type": "single",
+    "question": "How does the EU AI Act define an AI system?",
+    "answer": "A machine-based system designed to operate with varying levels of autonomy, which may adapt after deployment, and which for explicit or implicit objectives infers from its input how to generate outputs such as predictions, content, recommendations or decisions that can influence physical or virtual environments.",
+    "evidence": [
+      {
+        "doc_id": "eu-ai-act",
+        "quote": "‘AI system’ means a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment"
+      }
+    ]
+  },
+  {
+    "id": "ai-literacy",
+    "type": "single",
+    "question": "What does the AI Act require on AI literacy?",
+    "answer": "Providers and deployers must take measures to ensure, to their best extent, a sufficient level of AI literacy of their staff and others operating or using AI systems on their behalf.",
+    "evidence": [
+      {
+        "doc_id": "eu-ai-act",
+        "quote": "shall take measures to ensure, to their best extent, a sufficient level of AI literacy of their staff"
+      }
+    ]
+  },
+  {
+    "id": "ai-rbi-offences",
+    "type": "single",
+    "question": "Under the AI Act, for which criminal offences may real-time remote biometric identification be used to locate a suspect?",
+    "answer": "Offences listed in Annex II that are punishable in the Member State concerned by a custodial sentence or detention order for a maximum period of at least four years.",
+    "evidence": [
+      {
+        "doc_id": "eu-ai-act",
+        "quote": "punishable in the Member State concerned by a custodial sentence or a detention order for a maximum period of at least four years"
+      }
+    ]
+  },
+  {
+    "id": "ai-log-retention",
+    "type": "single",
+    "question": "How long must deployers of high-risk AI systems keep the automatically generated logs?",
+    "answer": "For a period appropriate to the intended purpose, at least six months, for logs under their control, unless applicable Union or national law provides otherwise.",
+    "evidence": [
+      {
+        "doc_id": "eu-ai-act",
+        "quote": "for a period appropriate to the intended purpose of the high-risk AI system, of at least six months"
+      }
+    ]
+  },
+  {
+    "id": "ai-workplace-notice",
+    "type": "single",
+    "question": "What must an employer do before using a high-risk AI system at the workplace?",
+    "answer": "Inform workers' representatives and the affected workers that they will be subject to the use of the system.",
+    "evidence": [
+      {
+        "doc_id": "eu-ai-act",
+        "quote": "deployers who are employers shall inform workers’ representatives and the affected workers that they will be subject to the use of the high-risk AI system"
+      }
+    ]
+  },
+  {
+    "id": "ai-deepfake",
+    "type": "single",
+    "question": "What must deployers do when their AI system creates deep fakes?",
+    "answer": "Disclose that the content has been artificially generated or manipulated. There is an exception for uses authorised by law for criminal offences, and for evidently artistic, creative, satirical or fictional work the duty is limited to an appropriate disclosure that does not hamper enjoyment of the work.",
+    "evidence": [
+      {
+        "doc_id": "eu-ai-act",
+        "quote": "Deployers of an AI system that generates or manipulates image, audio or video content constituting a deep fake, shall disclose that the content has been artificially generated or manipulated."
+      }
+    ]
+  },
+  {
+    "id": "ai-compute-threshold",
+    "type": "single",
+    "question": "Above what training compute is a general-purpose AI model presumed to have high impact capabilities?",
+    "answer": "When the cumulative computation used for training, measured in floating point operations, is greater than 10^25. (The PDF text extraction shows this as 1025 because the superscript is lost.)",
+    "evidence": [
+      {
+        "doc_id": "eu-ai-act",
+        "quote": "cumulative amount of computation used for its training measured in floating point operations is greater than 1025"
+      }
+    ]
+  },
+  {
+    "id": "ai-incident-death",
+    "type": "single",
+    "question": "Under the AI Act, how quickly must a serious incident involving the death of a person be reported?",
+    "answer": "Immediately after the provider or deployer establishes, or as soon as it suspects, a causal relationship, and not later than 10 days after becoming aware of the incident.",
+    "evidence": [
+      {
+        "doc_id": "eu-ai-act",
+        "quote": "but not later than 10 days after the date on which the provider or, where applicable, the deployer becomes aware of the serious incident"
+      }
+    ]
+  },
+  {
+    "id": "ai-fine-prohibited",
+    "type": "single",
+    "question": "What is the maximum fine for using a prohibited AI practice?",
+    "answer": "Up to EUR 35 000 000 or, for an undertaking, up to 7 % of total worldwide annual turnover for the preceding financial year, whichever is higher.",
+    "evidence": [
+      {
+        "doc_id": "eu-ai-act",
+        "quote": "administrative fines of up to EUR 35 000 000 or, if the offender is an undertaking, up to 7 % of its total worldwide annual turnover"
+      }
+    ]
+  },
+  {
+    "id": "ai-fine-sme",
+    "type": "single",
+    "question": "How are AI Act fines limited for SMEs and start-ups?",
+    "answer": "Each fine is up to the percentage or the amount, whichever of the two is lower.",
+    "evidence": [
+      {
+        "doc_id": "eu-ai-act",
+        "quote": "In the case of SMEs, including start-ups, each fine referred to in this Article shall be up to the percentages or amount"
+      }
+    ]
+  },
+  {
+    "id": "ai-prohibitions-date",
+    "type": "single",
+    "question": "According to the original text of the AI Act, from when do Chapters I and II, which include the prohibited practices, apply?",
+    "answer": "From 2 February 2025.",
+    "evidence": [
+      {
+        "doc_id": "eu-ai-act",
+        "quote": "Chapters I and II shall apply from 2 February 2025"
+      }
+    ]
+  },
+  {
+    "id": "gdpr-personal-data",
+    "type": "single",
+    "question": "What counts as personal data under the GDPR?",
+    "answer": "Any information relating to an identified or identifiable natural person (the data subject).",
+    "evidence": [
+      {
+        "doc_id": "gdpr",
+        "quote": "‘personal data’ means any information relating to an identified or identifiable natural person"
+      }
+    ]
+  },
+  {
+    "id": "gdpr-breach-deadline",
+    "type": "single",
+    "question": "How soon must a controller notify the supervisory authority of a personal data breach?",
+    "answer": "Without undue delay and, where feasible, not later than 72 hours after becoming aware of it, unless the breach is unlikely to result in a risk to people's rights and freedoms. A later notification must give reasons for the delay.",
+    "evidence": [
+      {
+        "doc_id": "gdpr",
+        "quote": "not later than 72 hours after having become aware of it, notify the personal data breach to the supervisory authority"
+      }
+    ]
+  },
+  {
+    "id": "gdpr-breach-subjects",
+    "type": "single",
+    "question": "When must a controller tell the affected people about a data breach under the GDPR?",
+    "answer": "Without undue delay when the breach is likely to result in a high risk to their rights and freedoms, subject to the exceptions in Article 34(3).",
+    "evidence": [
+      {
+        "doc_id": "gdpr",
+        "quote": "likely to result in a high risk to the rights and freedoms of natural persons, the controller shall communicate the personal data breach to the data subject without undue delay"
+      }
+    ]
+  },
+  {
+    "id": "gdpr-child-age",
+    "type": "single",
+    "question": "At what age can a child consent to online services under the GDPR?",
+    "answer": "At least 16. Below that, a holder of parental responsibility must give or authorise consent. Member States may set a lower age, not below 13.",
+    "evidence": [
+      {
+        "doc_id": "gdpr",
+        "quote": "the processing of the personal data of a child shall be lawful where the child is at least 16 years old"
+      },
+      {
+        "doc_id": "gdpr",
+        "quote": "such lower age is not below 13 years"
+      }
+    ]
+  },
+  {
+    "id": "gdpr-response-time",
+    "type": "single",
+    "question": "How long does a controller have to respond to a data subject's request?",
+    "answer": "Without undue delay and within one month of receipt; this may be extended by two further months where necessary because of complexity and number of requests, with the data subject informed.",
+    "evidence": [
+      {
+        "doc_id": "gdpr",
+        "quote": "without undue delay and in any event within one month of receipt of the request. That period may be extended by two further months where necessary"
+      }
+    ]
+  },
+  {
+    "id": "gdpr-dpo",
+    "type": "single",
+    "question": "When is appointing a data protection officer mandatory?",
+    "answer": "When processing is by a public authority or body (except courts acting judicially), or core activities require regular and systematic large-scale monitoring of data subjects, or consist of large-scale processing of special categories of data or data on criminal convictions and offences.",
+    "evidence": [
+      {
+        "doc_id": "gdpr",
+        "quote": "the processing is carried out by a public authority or body, except for courts acting in their judicial capacity"
+      },
+      {
+        "doc_id": "gdpr",
+        "quote": "require regular and systematic monitoring of data subjects on a large scale"
+      }
+    ]
+  },
+  {
+    "id": "gdpr-automated",
+    "type": "single",
+    "question": "What right do people have regarding decisions made only by automated processing?",
+    "answer": "The right not to be subject to a decision based solely on automated processing, including profiling, that produces legal effects or similarly significantly affects them, with exceptions for contract, authorisation by law, or explicit consent.",
+    "evidence": [
+      {
+        "doc_id": "gdpr",
+        "quote": "The data subject shall have the right not to be subject to a decision based solely on automated processing, including profiling"
+      }
+    ]
+  },
+  {
+    "id": "gdpr-max-fine",
+    "type": "single",
+    "question": "What is the highest administrative fine under the GDPR?",
+    "answer": "Up to EUR 20 000 000 or, for an undertaking, up to 4 % of total worldwide annual turnover of the preceding financial year, whichever is higher.",
+    "evidence": [
+      {
+        "doc_id": "gdpr",
+        "quote": "administrative fines up to 20 000 000 EUR, or in the case of an undertaking, up to 4 % of the total worldwide annual turnover"
+      }
+    ]
+  },
+  {
+    "id": "dpdp-child",
+    "type": "single",
+    "question": "Who is a child under India's DPDP Act?",
+    "answer": "An individual who has not completed the age of eighteen years.",
+    "evidence": [
+      {
+        "doc_id": "dpdp",
+        "quote": "“child” means an individual who has not completed the age of eighteen years"
+      }
+    ]
+  },
+  {
+    "id": "dpdp-breach",
+    "type": "single",
+    "question": "What must a Data Fiduciary do when a personal data breach happens in India?",
+    "answer": "Give the Board and each affected Data Principal intimation of the breach, in the form and manner prescribed.",
+    "evidence": [
+      {
+        "doc_id": "dpdp",
+        "quote": "the Data Fiduciary shall give the Board and each affected Data Principal, intimation of such breach"
+      }
+    ]
+  },
+  {
+    "id": "dpdp-security-penalty",
+    "type": "single",
+    "question": "What is the maximum penalty in India for failing to take reasonable security safeguards?",
+    "answer": "It may extend to two hundred and fifty crore rupees.",
+    "evidence": [
+      {
+        "doc_id": "dpdp",
+        "quote": "reasonable security safeguards to prevent personal data breach under sub-section (5) of section 8. May extend to two hundred and fifty crore rupees"
+      }
+    ]
+  },
+  {
+    "id": "dpdp-appeal",
+    "type": "single",
+    "question": "How long does someone have to appeal against an order of the Data Protection Board of India?",
+    "answer": "Sixty days from receiving the order or direction, to the Appellate Tribunal, which may allow a later appeal for sufficient cause.",
+    "evidence": [
+      {
+        "doc_id": "dpdp",
+        "quote": "Every appeal under sub-section (1) shall be filed within a period of sixty days from the date of receipt of the order or direction appealed against"
+      }
+    ]
+  },
+  {
+    "id": "dpdp-child-consent",
+    "type": "single",
+    "question": "What must a Data Fiduciary do before processing a child's personal data in India?",
+    "answer": "Obtain verifiable consent of the parent, or of the lawful guardian, in the prescribed manner.",
+    "evidence": [
+      {
+        "doc_id": "dpdp",
+        "quote": "obtain verifiable consent of the parent of such child or the lawful guardian"
+      }
+    ]
+  },
+  {
+    "id": "dpdp-principal-penalty",
+    "type": "single",
+    "question": "What penalty can an individual face for breaching their duties as a Data Principal?",
+    "answer": "It may extend to ten thousand rupees.",
+    "evidence": [
+      {
+        "doc_id": "dpdp",
+        "quote": "Breach in observance of the duties under section 15. May extend to ten thousand rupees."
+      }
+    ]
+  },
+  {
+    "id": "nist-functions",
+    "type": "single",
+    "question": "What are the four functions of the NIST AI RMF Core?",
+    "answer": "Govern, Map, Measure and Manage.",
+    "evidence": [
+      {
+        "doc_id": "nist-ai-rmf",
+        "quote": "the Core is composed of four functions: GOVERN, MAP, MEASURE, and MANAGE."
+      }
+    ]
+  },
+  {
+    "id": "nist-characteristics",
+    "type": "single",
+    "question": "What characteristics make an AI system trustworthy according to NIST?",
+    "answer": "Valid and reliable, safe, secure and resilient, accountable and transparent, explainable and interpretable, privacy-enhanced, and fair with harmful bias managed.",
+    "evidence": [
+      {
+        "doc_id": "nist-ai-rmf",
+        "quote": "Characteristics of trustworthy AI systems include: valid and reliable, safe, secure and resilient"
+      }
+    ]
+  },
+  {
+    "id": "nist-risk-tolerance",
+    "type": "single",
+    "question": "Does the NIST AI RMF set the level of risk an organisation should accept?",
+    "answer": "No. It can be used to prioritise risk but does not prescribe risk tolerance, which is contextual.",
+    "evidence": [
+      {
+        "doc_id": "nist-ai-rmf",
+        "quote": "While the AI RMF can be used to prioritize risk, it does not prescribe risk tolerance."
+      }
+    ]
+  },
+  {
+    "id": "nist-voluntary",
+    "type": "single",
+    "question": "Is following the NIST AI RMF mandatory?",
+    "answer": "No, the Framework is intended to be voluntary.",
+    "evidence": [
+      {
+        "doc_id": "nist-ai-rmf",
+        "quote": "The Framework is intended to be voluntary, rights-preserving, non-sector-specific, and use-case agnostic"
+      }
+    ]
+  },
+  {
+    "id": "nist-govern",
+    "type": "single",
+    "question": "How does the Govern function relate to the other NIST AI RMF functions?",
+    "answer": "Govern is cross-cutting: it is infused throughout AI risk management and enables the other functions.",
+    "evidence": [
+      {
+        "doc_id": "nist-ai-rmf",
+        "quote": "GOVERN is a cross-cutting function that is infused throughout AI risk management and enables the other functions of the process."
+      }
+    ]
+  },
+  {
+    "id": "ref-gdpr-17",
+    "type": "reference",
+    "question": "What does Article 17 of the GDPR provide?",
+    "answer": "The right to erasure (right to be forgotten): the data subject can have personal data erased without undue delay where listed grounds apply, subject to exceptions.",
+    "evidence": [
+      {
+        "doc_id": "gdpr",
+        "quote": "the right to obtain from the controller the erasure of personal data concerning him or her without undue delay"
+      }
+    ]
+  },
+  {
+    "id": "ref-ai-6-2",
+    "type": "reference",
+    "question": "What does Article 6(2) of the AI Act say?",
+    "answer": "In addition to those in Article 6(1), AI systems referred to in Annex III are considered high-risk.",
+    "evidence": [
+      {
+        "doc_id": "eu-ai-act",
+        "quote": "In addition to the high-risk AI systems referred to in paragraph 1, AI systems referred to in Annex III shall be considered to be high-risk."
+      }
+    ]
+  },
+  {
+    "id": "ref-ai-annex-3-4",
+    "type": "reference",
+    "question": "What is listed in point 4 of Annex III of the AI Act?",
+    "answer": "Employment, workers' management and access to self-employment: AI for recruitment or selection (job advertisements, filtering applications, evaluating candidates), and AI for decisions on work terms, promotion or termination, task allocation, and monitoring and evaluating performance and behaviour.",
+    "evidence": [
+      {
+        "doc_id": "eu-ai-act",
+        "quote": "AI systems intended to be used for the recruitment or selection of natural persons, in particular to place targeted job advertisements"
+      }
+    ]
+  },
+  {
+    "id": "ref-dpdp-15",
+    "type": "reference",
+    "question": "What does Section 15 of the DPDP Act require?",
+    "answer": "Duties of the Data Principal: comply with applicable laws when exercising rights, not impersonate, not suppress material information for state-issued documents or IDs, not register false or frivolous grievances, and furnish only verifiably authentic information for correction or erasure.",
+    "evidence": [
+      {
+        "doc_id": "dpdp",
+        "quote": "comply with the provisions of all applicable laws for the time being in force while exercising rights under the provisions of this Act"
+      },
+      {
+        "doc_id": "dpdp",
+        "quote": "not to register a false or frivolous grievance or complaint with a Data Fiduciary or the Board"
+      }
+    ]
+  },
+  {
+    "id": "ref-ai-86",
+    "type": "reference",
+    "question": "What right does Article 86 of the AI Act give?",
+    "answer": "An affected person subject to a decision based on the output of an Annex III high-risk system (except point 2) that significantly affects them can obtain from the deployer clear and meaningful explanations of the AI system's role and the main elements of the decision.",
+    "evidence": [
+      {
+        "doc_id": "eu-ai-act",
+        "quote": "clear and meaningful explanations of the role of the AI system in the decision-making procedure and the main elements of the decision taken"
+      }
+    ]
+  },
+  {
+    "id": "multi-breach",
+    "type": "multi",
+    "question": "Compare breach notification under the GDPR and India's DPDP Act: who is told, and how fast?",
+    "answer": "GDPR: the controller notifies the supervisory authority without undue delay and where feasible within 72 hours, unless risk is unlikely. DPDP: the Data Fiduciary informs the Board and each affected Data Principal in the prescribed form and manner; the Act itself states no deadline.",
+    "evidence": [
+      {
+        "doc_id": "gdpr",
+        "quote": "not later than 72 hours after having become aware of it, notify the personal data breach to the supervisory authority"
+      },
+      {
+        "doc_id": "dpdp",
+        "quote": "the Data Fiduciary shall give the Board and each affected Data Principal, intimation of such breach"
+      }
+    ]
+  },
+  {
+    "id": "multi-child-age",
+    "type": "multi",
+    "question": "How do the age rules for children's consent differ between the GDPR and the DPDP Act?",
+    "answer": "GDPR: for online services a child can consent from 16, and Member States may lower this to no less than 13. DPDP: a child is anyone under 18 and verifiable parental consent is required.",
+    "evidence": [
+      {
+        "doc_id": "gdpr",
+        "quote": "the processing of the personal data of a child shall be lawful where the child is at least 16 years old"
+      },
+      {
+        "doc_id": "dpdp",
+        "quote": "“child” means an individual who has not completed the age of eighteen years"
+      }
+    ]
+  },
+  {
+    "id": "multi-hiring",
+    "type": "multi",
+    "question": "Is an AI tool that filters job applications high-risk under the AI Act, and what must an employer tell workers before using a high-risk system at work?",
+    "answer": "Yes: recruitment and application filtering is listed in Annex III, and Annex III systems are high-risk under Article 6(2) (subject to the Article 6(3) derogation). Employers must inform workers' representatives and affected workers that they will be subject to the system.",
+    "evidence": [
+      {
+        "doc_id": "eu-ai-act",
+        "quote": "AI systems intended to be used for the recruitment or selection of natural persons, in particular to place targeted job advertisements"
+      },
+      {
+        "doc_id": "eu-ai-act",
+        "quote": "AI systems referred to in Annex III shall be considered to be high-risk."
+      },
+      {
+        "doc_id": "eu-ai-act",
+        "quote": "deployers who are employers shall inform workers’ representatives and the affected workers"
+      }
+    ]
+  },
+  {
+    "id": "multi-max-fines",
+    "type": "multi",
+    "question": "Which allows the higher maximum fine: a prohibited practice under the AI Act or the gravest infringement under the GDPR?",
+    "answer": "The AI Act: up to EUR 35 000 000 or 7 % of worldwide annual turnover, compared with the GDPR's EUR 20 000 000 or 4 %.",
+    "evidence": [
+      {
+        "doc_id": "eu-ai-act",
+        "quote": "administrative fines of up to EUR 35 000 000 or, if the offender is an undertaking, up to 7 % of its total worldwide annual turnover"
+      },
+      {
+        "doc_id": "gdpr",
+        "quote": "administrative fines up to 20 000 000 EUR, or in the case of an undertaking, up to 4 % of the total worldwide annual turnover"
+      }
+    ]
+  },
+  {
+    "id": "multi-automated-hiring",
+    "type": "multi",
+    "question": "A job applicant in the EU is rejected by an automated hiring system. What rights do the GDPR and the AI Act give?",
+    "answer": "GDPR Article 22: the right not to be subject to a solely automated decision with legal or similarly significant effects, with exceptions. AI Act Article 86: the right to a clear and meaningful explanation from the deployer of the AI system's role and the main elements of the decision, for Annex III high-risk systems.",
+    "evidence": [
+      {
+        "doc_id": "gdpr",
+        "quote": "The data subject shall have the right not to be subject to a decision based solely on automated processing, including profiling"
+      },
+      {
+        "doc_id": "eu-ai-act",
+        "quote": "clear and meaningful explanations of the role of the AI system in the decision-making procedure and the main elements of the decision taken"
+      }
+    ]
+  },
+  {
+    "id": "multi-withdraw-consent",
+    "type": "multi",
+    "question": "What do the GDPR and the DPDP Act say about how easy it must be to withdraw consent?",
+    "answer": "GDPR: it shall be as easy to withdraw as to give consent. DPDP: the Data Principal may withdraw at any time, with ease comparable to that of giving consent. Under both, withdrawal does not affect the lawfulness of earlier processing.",
+    "evidence": [
+      {
+        "doc_id": "gdpr",
+        "quote": "It shall be as easy to withdraw as to give consent."
+      },
+      {
+        "doc_id": "dpdp",
+        "quote": "right to withdraw her consent at any time, with the ease of doing so being comparable to the ease with which such consent was given"
+      }
+    ]
+  },
+  {
+    "id": "multi-fria-dpia",
+    "type": "multi",
+    "question": "How does the AI Act's fundamental rights impact assessment relate to a GDPR data protection impact assessment, and when does the GDPR require the latter?",
+    "answer": "Where obligations are already met by a GDPR Article 35 assessment, the fundamental rights impact assessment complements it. The GDPR requires an assessment in particular for systematic and extensive automated evaluation with significant effects, large-scale processing of special categories or criminal data, and large-scale systematic monitoring of public areas.",
+    "evidence": [
+      {
+        "doc_id": "eu-ai-act",
+        "quote": "the fundamental rights impact assessment referred to in paragraph 1 of this Article shall complement that data protection impact assessment"
+      },
+      {
+        "doc_id": "gdpr",
+        "quote": "a systematic and extensive evaluation of personal aspects relating to natural persons which is based on automated processing, including profiling"
+      }
+    ]
+  },
+  {
+    "id": "none-capital-gains",
+    "type": "unanswerable",
+    "question": "What is the capital gains tax rate in India?",
+    "answer": "The documents do not contain this. None of them covers tax.",
+    "evidence": []
+  },
+  {
+    "id": "none-dpdp-hours",
+    "type": "unanswerable",
+    "question": "Within how many hours must a Data Fiduciary report a breach to the Board under the DPDP Act?",
+    "answer": "The documents do not contain this. The Act requires intimation in the form and manner prescribed by rules and states no number of hours.",
+    "evidence": []
+  },
+  {
+    "id": "none-omnibus",
+    "type": "unanswerable",
+    "question": "By how many months did the AI Omnibus postpone the AI Act's high-risk obligations?",
+    "answer": "The documents do not contain this. No document here includes the AI Omnibus.",
+    "evidence": []
+  },
+  {
+    "id": "none-encryption",
+    "type": "unanswerable",
+    "question": "Which encryption algorithm does the GDPR require for stored personal data?",
+    "answer": "The documents do not contain this. The GDPR mentions encryption as a measure but names no algorithm.",
+    "evidence": []
+  },
+  {
+    "id": "none-salary",
+    "type": "unanswerable",
+    "question": "What is the salary of the Chairperson of the Data Protection Board of India?",
+    "answer": "The documents do not contain this. The Act leaves salary to be prescribed by rules.",
+    "evidence": []
+  },
+  {
+    "id": "none-nist-score",
+    "type": "unanswerable",
+    "question": "What score must an AI system reach to be certified under the NIST AI RMF?",
+    "answer": "The documents do not contain this. The Framework sets no score or certification.",
+    "evidence": []
+  },
+  {
+    "id": "none-meta-fine",
+    "type": "unanswerable",
+    "question": "How large a fine has a supervisory authority imposed on Meta under the GDPR?",
+    "answer": "The documents do not contain this. The documents contain no enforcement cases.",
+    "evidence": []
+  }
+]

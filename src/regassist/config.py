@@ -15,6 +15,7 @@ class Settings:
     embedding_model: str
     mongodb_uri: str
     mongodb_db_name: str
+    judge_model: str
 
 
 def get_settings() -> Settings:
@@ -25,6 +26,8 @@ def get_settings() -> Settings:
         embedding_model=os.getenv("EMBEDDING_MODEL") or "gemini-embedding-2",
         mongodb_uri=os.getenv("MONGODB_URI", ""),
         mongodb_db_name=os.getenv("MONGODB_DB_NAME", ""),
+        # a different, stronger model than the one being graded
+        judge_model=os.getenv("JUDGE_MODEL") or "gemini-3.8-flash",
     )
 
 
