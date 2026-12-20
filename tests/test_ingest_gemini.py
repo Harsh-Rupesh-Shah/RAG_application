@@ -1,3 +1,4 @@
+import httpx2
 import pytest
 from google.genai import errors
 
@@ -22,6 +23,18 @@ def test_retry_waits_as_told_then_succeeds(monkeypatch):
 
     assert gemini.with_retry(call) == "ok"
     assert waits == [8]
+
+
+def test_a_timeout_is_retried_until_the_attempts_run_out(monkeypatch):
+    waits = []
+    monkeypatch.setattr(gemini.time, "sleep", waits.append)
+
+    def call():
+        raise httpx2.ReadTimeout("The read operation timed out")
+
+    with pytest.raises(httpx2.ReadTimeout):
+        gemini.with_retry(call, attempts=3)
+    assert waits == [5, 10]
 
 
 def test_daily_quota_and_bad_requests_are_not_retried(monkeypatch):

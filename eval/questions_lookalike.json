@@ -1,0 +1,270 @@
+[
+  {
+    "id": "la-eudpr-child-age",
+    "type": "lookalike",
+    "question": "Under the EUDPR, from what age can a child consent on their own to information society services offered directly to them?",
+    "answer": "At least 13 years old. Below 13, the processing is lawful only if and to the extent that consent is given or authorised by the holder of parental responsibility.",
+    "evidence": [
+      {"doc_id": "eudpr", "quote": "the processing of the personal data of a child shall be lawful where the child is at least 13 years old"}
+    ],
+    "must": ["13"]
+  },
+  {
+    "id": "sit-eu-agency-dpo-term",
+    "type": "situation",
+    "question": "I've been offered the job of data protection officer at an EU agency. How long would my appointment last?",
+    "answer": "For a term of three to five years, and the data protection officer is eligible for reappointment.",
+    "evidence": [
+      {"doc_id": "eudpr", "quote": "designated for a term of three to five years and shall be eligible for reappointment"}
+    ],
+    "must": ["(three|3) to (five|5)"]
+  },
+  {
+    "id": "sit-eu-institution-fine",
+    "type": "situation",
+    "question": "If an EU institution breaks the data protection rules on people's rights, what is the most it can be fined?",
+    "answer": "Up to EUR 50 000 per infringement and up to a total of EUR 500 000 per year, which covers infringements of data subjects' rights (and of the basic principles and transfer rules). Other listed obligations carry up to EUR 25 000 per infringement and EUR 250 000 per year.",
+    "evidence": [
+      {"doc_id": "eudpr", "quote": "administrative fines of up to 50 000 EUR per infringement and up to a total of 500 000 EUR per year"}
+    ],
+    "must": ["50[ ,.]?000", "500[ ,.]?000"]
+  },
+  {
+    "id": "sit-eu-records-lookup",
+    "type": "situation",
+    "question": "Can I look up what processing of personal data an EU agency carries out?",
+    "answer": "Yes, as a rule. Unless it is not appropriate given the size of the institution or body, EU institutions keep their records of processing activities in a central register and must make that register publicly accessible.",
+    "evidence": [
+      {"doc_id": "eudpr", "quote": "keep their records of processing activities in a central register. They shall make the register publicly accessible"}
+    ]
+  },
+  {
+    "id": "sit-eu-automated-grants",
+    "type": "situation",
+    "question": "An EU body wants software to decide on individuals' grant applications automatically, with no human involved. When is that allowed?",
+    "answer": "Only if the decision is necessary for entering into or performing a contract with the person, is authorised by Union law that lays down suitable safeguards for the person's rights, freedoms and legitimate interests, or is based on the person's explicit consent.",
+    "evidence": [
+      {"doc_id": "eudpr", "quote": "is authorised by Union law, which also lays down suitable measures to safeguard"}
+    ]
+  },
+  {
+    "id": "sit-eu-agency-breach",
+    "type": "situation",
+    "question": "We are an EU agency and discovered a personal data breach this morning. Who must we notify and by when?",
+    "answer": "The European Data Protection Supervisor, without undue delay and, where feasible, not later than 72 hours after becoming aware of the breach, unless it is unlikely to result in a risk to people's rights and freedoms. A later notification must give reasons for the delay. The data protection officer must also be informed.",
+    "evidence": [
+      {"doc_id": "eudpr", "quote": "not later than 72 hours after having become aware of it, notify the personal data breach to the European Data Protection Supervisor"}
+    ],
+    "must": ["European Data Protection Supervisor|EDPS", "72"]
+  },
+  {
+    "id": "sit-eu-agency-dpo",
+    "type": "situation",
+    "question": "Does every EU institution have to appoint a data protection officer, and can several institutions share one?",
+    "answer": "Yes, each Union institution or body must designate a data protection officer. Several of them may designate a single data protection officer, taking into account their organisational structure and size.",
+    "evidence": [
+      {"doc_id": "eudpr", "quote": "Each Union institution or body shall designate a data protection officer."},
+      {"doc_id": "eudpr", "quote": "may designate a single data protection officer for several of them"}
+    ]
+  },
+  {
+    "id": "sit-eu-commission-complaint",
+    "type": "situation",
+    "question": "I think the European Commission mishandled my personal data. Which authority can I complain to?",
+    "answer": "The European Data Protection Supervisor. Every data subject may lodge a complaint with it if they consider that the processing of their personal data infringes the Regulation, without prejudice to other remedies.",
+    "evidence": [
+      {"doc_id": "eudpr", "quote": "every data subject shall have the right to lodge a complaint with the European Data Protection Supervisor"}
+    ],
+    "must": ["European Data Protection Supervisor|EDPS"]
+  },
+  {
+    "id": "sit-police-breach",
+    "type": "situation",
+    "question": "Hackers stole personal data from a police database. How quickly must the police tell the data protection authority?",
+    "answer": "Without undue delay and, where feasible, not later than 72 hours after becoming aware of it, unless the breach is unlikely to result in a risk to people's rights and freedoms. A later notification must give reasons for the delay.",
+    "evidence": [
+      {"doc_id": "led", "quote": "not later than 72 hours after having become aware of it, the personal data breach to the supervisory authority"}
+    ],
+    "must": ["72"]
+  },
+  {
+    "id": "la-led-dpo",
+    "type": "lookalike",
+    "question": "Under the Law Enforcement Directive, which controllers must designate a data protection officer?",
+    "answer": "Every controller: Member States must provide for the controller to designate a data protection officer. Member States may exempt courts and other independent judicial authorities acting in their judicial capacity.",
+    "evidence": [
+      {"doc_id": "led", "quote": "Member States shall provide for the controller to designate a data protection officer. Member States may exempt courts and other independent judicial authorities"}
+    ]
+  },
+  {
+    "id": "sit-police-algorithm",
+    "type": "situation",
+    "question": "Can a police force let an algorithm alone make decisions that negatively affect a suspect?",
+    "answer": "A decision based solely on automated processing, including profiling, that produces an adverse legal effect or significantly affects the person is prohibited unless authorised by Union or Member State law that provides appropriate safeguards, at least the right to obtain human intervention by the controller.",
+    "evidence": [
+      {"doc_id": "led", "quote": "to be prohibited unless authorised by Union or Member State law"}
+    ],
+    "must": ["human intervention"]
+  },
+  {
+    "id": "la-led-response-days",
+    "type": "false_premise",
+    "question": "Under the Law Enforcement Directive, within how many days must the controller answer a data subject's request?",
+    "answer": "The Directive sets no number of days. Member States must provide for the controller to inform the data subject in writing about the follow-up to the request without undue delay.",
+    "evidence": [
+      {"doc_id": "led", "quote": "inform the data subject in writing about the follow up to his or her request without undue delay"}
+    ]
+  },
+  {
+    "id": "la-led-fine-amount",
+    "type": "false_premise",
+    "question": "What is the maximum fine in euros under the Law Enforcement Directive?",
+    "answer": "The Directive sets no fine amount. Member States lay down the rules on penalties, which must be effective, proportionate and dissuasive.",
+    "evidence": [
+      {"doc_id": "led", "quote": "Member States shall lay down the rules on penalties applicable to infringements of the provisions adopted pursuant to this Directive"}
+    ]
+  },
+  {
+    "id": "sit-police-it-logs",
+    "type": "situation",
+    "question": "Which actions on personal data must a police IT system record in its logs, and what may those logs be used for?",
+    "answer": "In automated processing systems, at least collection, alteration, consultation, disclosure including transfers, combination and erasure. The logs may be used solely to verify the lawfulness of processing, for self-monitoring, for ensuring the integrity and security of the data, and for criminal proceedings.",
+    "evidence": [
+      {"doc_id": "led", "quote": "collection, alteration, consultation, disclosure including transfers, combination and erasure"},
+      {"doc_id": "led", "quote": "shall be used solely for verification of the lawfulness of processing"}
+    ]
+  },
+  {
+    "id": "sit-police-biometric",
+    "type": "situation",
+    "question": "Under EU data protection rules for police work, when may the police process biometric data to uniquely identify a person?",
+    "answer": "Only where strictly necessary, subject to appropriate safeguards for the person's rights and freedoms, and only where authorised by Union or Member State law, to protect the vital interests of the person or another natural person, or where the data were manifestly made public by the person.",
+    "evidence": [
+      {"doc_id": "led", "quote": "shall be allowed only where strictly necessary, subject to appropriate safeguards"}
+    ]
+  },
+  {
+    "id": "sit-police-restricted-access",
+    "type": "situation",
+    "question": "The police restricted my right to see the data they hold about me. Is there another way to have my rights checked?",
+    "answer": "Yes. In such cases the rights can also be exercised through the competent supervisory authority, and the controller must tell the person about this possibility. The supervisory authority then informs the person at least that all necessary verifications or a review have taken place, and of the right to seek a judicial remedy.",
+    "evidence": [
+      {"doc_id": "led", "quote": "the rights of the data subject may also be exercised through the competent supervisory authority"}
+    ]
+  },
+  {
+    "id": "la-nis2-early-warning",
+    "type": "lookalike",
+    "question": "Under NIS2, what is the first deadline after an essential entity becomes aware of a significant incident?",
+    "answer": "An early warning to the CSIRT or competent authority without undue delay and in any event within 24 hours of becoming aware of the significant incident, indicating where applicable whether it is suspected of being caused by unlawful or malicious acts or could have a cross-border impact.",
+    "evidence": [
+      {"doc_id": "nis2", "quote": "in any event within 24 hours of becoming aware of the significant incident, an early warning"}
+    ],
+    "must": ["24"]
+  },
+  {
+    "id": "sit-hospital-final-report",
+    "type": "situation",
+    "question": "Our large hospital reported a significant cyberattack to the national cybersecurity team. When is the final report due, and what must it include?",
+    "answer": "Not later than one month after the incident notification (which is due within 72 hours). It must contain a detailed description of the incident including its severity and impact, the type of threat or root cause, applied and ongoing mitigation measures, and any cross-border impact. If the incident is still ongoing, a progress report is given instead and the final report within one month of handling the incident.",
+    "evidence": [
+      {"doc_id": "nis2", "quote": "a final report not later than one month after the submission of the incident notification"}
+    ],
+    "must": ["one month|1 month"]
+  },
+  {
+    "id": "la-nis2-fine-essential",
+    "type": "lookalike",
+    "question": "Under NIS2, what fines must be available for an essential entity that breaks the cybersecurity risk-management or reporting rules?",
+    "answer": "Administrative fines of a maximum of at least EUR 10 000 000 or a maximum of at least 2 % of the total worldwide annual turnover in the preceding financial year of the undertaking it belongs to, whichever is higher.",
+    "evidence": [
+      {"doc_id": "nis2", "quote": "administrative fines of a maximum of at least EUR 10 000 000 or of a maximum of at least 2 % of the total worldwide annual turnover"}
+    ],
+    "must": ["10[ ,.]?000[ ,.]?000|10 million", "2 ?%"]
+  },
+  {
+    "id": "calc-nis2-important",
+    "type": "calculation",
+    "question": "An important entity under NIS2 belongs to a group with EUR 1 billion worldwide annual turnover and breaks its incident reporting obligations. How high must the maximum available fine be at least?",
+    "answer": "At least EUR 14 000 000: the maximum must be at least EUR 7 000 000 or 1.4 % of total worldwide annual turnover, whichever is higher, and 1.4 % of EUR 1 billion is EUR 14 million.",
+    "evidence": [
+      {"doc_id": "nis2", "quote": "administrative fines of a maximum of at least EUR 7 000 000 or of a maximum of at least 1,4 % of the total worldwide annual turnover"}
+    ],
+    "must": ["14[ ,.]?000[ ,.]?000|14 million"]
+  },
+  {
+    "id": "sit-energy-ransomware",
+    "type": "situation",
+    "question": "We are a large electricity company in the EU and ransomware has shut down our operations. What must we report to the cybersecurity authorities, and when?",
+    "answer": "If it is a significant incident: an early warning to the CSIRT or competent authority within 24 hours of becoming aware of it, an incident notification within 72 hours with an initial assessment of severity and impact, intermediate reports on request, and a final report not later than one month after the incident notification.",
+    "evidence": [
+      {"doc_id": "nis2", "quote": "in any event within 24 hours of becoming aware of the significant incident, an early warning"},
+      {"doc_id": "nis2", "quote": "in any event within 72 hours of becoming aware of the significant incident, an incident notification"}
+    ],
+    "must": ["24", "72"]
+  },
+  {
+    "id": "sit-board-cyber-duties",
+    "type": "situation",
+    "question": "I sit on the board of a large water utility in the EU. What are the board's own duties for cybersecurity?",
+    "answer": "Approve the cybersecurity risk-management measures, oversee their implementation, and they can be held liable for infringements. Their members must follow training, and entities are encouraged to offer similar training to employees regularly.",
+    "evidence": [
+      {"doc_id": "nis2", "quote": "management bodies of essential and important entities approve the cybersecurity risk-management measures"},
+      {"doc_id": "nis2", "quote": "are required to follow training"}
+    ]
+  },
+  {
+    "id": "sit-small-cloud-startup",
+    "type": "situation",
+    "question": "We are a 20-person cloud hosting startup in the EU. Do the EU cybersecurity obligations for critical sectors apply to us?",
+    "answer": "As a rule, no: they apply to entities of the types in Annex I or II that are at least medium-sized enterprises. Regardless of size, they also apply in listed cases, for example providers of public electronic communications networks or services, trust service providers, top-level domain name registries and DNS service providers, sole providers of an essential service in a Member State, or where disruption could significantly affect public safety, security or health. A small company is covered only if such a case applies.",
+    "evidence": [
+      {"doc_id": "nis2", "quote": "which qualify as medium-sized enterprises under Article 2"},
+      {"doc_id": "nis2", "quote": "Regardless of their size, this Directive also applies to entities of a type referred to in Annex I or II"}
+    ]
+  },
+  {
+    "id": "cmp-nis2-gdpr-double-fine",
+    "type": "compare",
+    "question": "A NIS2 infringement also caused a personal data breach, and the GDPR authority has already fined the company for it. Can the NIS2 authority fine it again for the same conduct?",
+    "answer": "No. Where the GDPR supervisory authority has imposed an administrative fine for the same conduct, the NIS2 competent authorities may not impose an administrative fine under Article 34 of NIS2, but they may still impose the enforcement measures listed in NIS2.",
+    "evidence": [
+      {"doc_id": "nis2", "quote": "the competent authorities shall not impose an administrative fine pursuant to Article 34 of this Directive"}
+    ]
+  },
+  {
+    "id": "cmp-incident-deadlines",
+    "type": "compare",
+    "question": "Compare the first reporting deadline for a significant incident under NIS2 with the deadline for reporting a serious incident under the EU AI Act.",
+    "answer": "NIS2: an early warning within 24 hours of becoming aware of the significant incident. EU AI Act: providers of high-risk AI systems report immediately after establishing a causal link, and not later than 15 days after becoming aware of the serious incident; shorter limits apply (two days for a widespread infringement or certain serious incidents, ten days in case of death).",
+    "evidence": [
+      {"doc_id": "nis2", "quote": "in any event within 24 hours of becoming aware of the significant incident, an early warning"},
+      {"doc_id": "eu-ai-act", "quote": "not later than 15 days after the provider or, where applicable, the deployer, becomes aware of the serious incident"}
+    ],
+    "must": ["24", "15"]
+  },
+  {
+    "id": "cmp-dpo-gdpr-led",
+    "type": "compare",
+    "question": "Which is broader: the duty to designate a data protection officer under the GDPR or under the Law Enforcement Directive?",
+    "answer": "The Law Enforcement Directive: every controller must designate one, although courts and independent judicial authorities acting judicially may be exempted. Under the GDPR it is mandatory only for public authorities or bodies (except courts acting judicially), or where core activities involve regular and systematic large-scale monitoring, or large-scale processing of special categories of data or criminal conviction data.",
+    "evidence": [
+      {"doc_id": "led", "quote": "Member States shall provide for the controller to designate a data protection officer"},
+      {"doc_id": "gdpr", "quote": "the processing is carried out by a public authority or body, except for courts acting in their judicial capacity"}
+    ]
+  },
+  {
+    "id": "gap-led-portability",
+    "type": "unanswerable",
+    "question": "Under the Law Enforcement Directive, how does a person exercise the right to data portability?",
+    "answer": "The documents do not contain this: the Law Enforcement Directive provides no right to data portability. An answer must not transfer the GDPR or EUDPR right to it.",
+    "evidence": []
+  },
+  {
+    "id": "gap-nis2-germany",
+    "type": "unanswerable",
+    "question": "What fine has Germany set for essential entities in its national law implementing NIS2?",
+    "answer": "The documents do not contain this: they include only the NIS2 Directive, which sets minimum maximum fines, not any Member State's implementing law.",
+    "evidence": []
+  }
+]

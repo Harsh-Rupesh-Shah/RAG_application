@@ -4,6 +4,7 @@ import json
 import re
 import time
 
+import httpx2
 from google import genai
 from google.genai import errors, types
 
@@ -23,6 +24,12 @@ def with_retry(call, attempts: int = 8):
     for attempt in range(attempts):
         try:
             return call()
+        except httpx2.TransportError as error:  # no reply at all: a dropped connection or a timeout
+            if attempt == attempts - 1:
+                raise
+            delay = min(60, 5 * 2**attempt)
+            print(f"  No reply from Gemini ({error}), waiting {delay}s", flush=True)
+            time.sleep(delay)
         except errors.APIError as error:
             if error.code not in RETRY_CODES:
                 raise

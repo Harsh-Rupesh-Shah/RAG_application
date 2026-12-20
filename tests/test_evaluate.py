@@ -27,10 +27,16 @@ def test_retrieval_scores():
     assert retrieval_scores([None], [None])["rr"] == 0.0
 
 
+def test_wrong_law_counts_results_from_documents_without_evidence():
+    evidence = [{"doc_id": "eudpr", "quote": "q"}, {"doc_id": "gdpr", "quote": "q"}]
+    hits = [chunk(doc, "t") for doc in ("eudpr", "gdpr", "led", "nis2", "eudpr")]
+    assert evaluate.wrong_law(evidence, hits) == 2 / 5
+
+
 def test_question_sets_shape():
     assert len({q["id"] for q in QUESTIONS}) == len(QUESTIONS)
-    assert {q["set"] for q in QUESTIONS} == {"basic", "hard"}
-    assert len(evaluate.load_questions("basic")) == 49 and len(evaluate.load_questions("hard")) == 43
+    assert {q["set"] for q in QUESTIONS} == {"basic", "hard", "lookalike"}
+    assert [len(evaluate.load_questions(name)) for name in ("basic", "hard", "lookalike")] == [49, 43, 28]
     for q in QUESTIONS:
         assert q["question"] and q["answer"]
         assert bool(q["evidence"]) == (q["type"] != "unanswerable"), q["id"]
@@ -42,7 +48,7 @@ def test_question_sets_shape():
 
 @pytest.mark.skipif(not all((DATA_DIR / d.path).exists() for d in DOCUMENTS), reason="PDFs not downloaded")
 def test_every_quote_is_in_the_documents():
-    assert check_questions(QUESTIONS, [c for d in DOCUMENTS for c in chunks_for(d, "m")]) == []
+    assert check_questions(QUESTIONS) == [] and evaluate.missing_quotes(QUESTIONS, [c for d in DOCUMENTS for c in chunks_for(d, "m")]) == []
 
 
 class FakeCache:
@@ -89,6 +95,17 @@ def claim(difference="none", supported=True):
 def test_code_decides_the_grade_from_the_judges_points(statuses, claims, expected):
     verdict = {"key_points": [{"status": s} for s in statuses], "claims": claims}
     assert evaluate.judged_correctness(verdict) == expected
+
+
+def test_the_refusal_sentence_is_not_an_unsupported_claim():
+    verdict = {"key_points": [{"point": "p", "answer_says": "p", "status": "same"}], "problem": "none",
+               "claims": [{"claim": evaluate.REFUSAL, "source_text": "", "difference": "not in sources",
+                           "supported": False}]}
+    cache = type("Cache", (), {"find_one": lambda self, query: {"value": verdict}})()
+    result = evaluate.grade(type("Db", (), {"llm_cache": cache}), None, "m",
+                            {"type": "unanswerable", "answer": "Not in the documents."}, "p",
+                            f"{evaluate.REFUSAL} The sources say nothing on this.")
+    assert result["passed"] and result["unsupported"] == []
 
 
 def test_citations():

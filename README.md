@@ -23,6 +23,8 @@ uv run pytest
 ```bash
 uv run python -m regassist.ingest --dry-run   # parse and chunk only, no API calls
 uv run python -m regassist.ingest             # embed new chunks and store them
+uv run python -m regassist.strategies.ingest --strategy sentence   # phase 3: another chunking, own collection
+uv run python -m regassist.strategies.contextual.ingest          # phase 3: chunks with model-written notes
 uv run python -m regassist.chat               # ask questions
 uv run python -m regassist.chat "What is a personal data breach?"
 ```
@@ -34,7 +36,10 @@ uv run python -m regassist.evaluate --check            # offline: validate the q
 uv run python -m regassist.evaluate --check-judge      # test the grading model
 uv run python -m regassist.evaluate --retrieval-only   # search scores
 uv run python -m regassist.evaluate --set hard         # search and answer scores, hard questions
-uv run python -m regassist.evaluate                    # both question sets
+uv run python -m regassist.evaluate --label "what changed"   # all question sets, labelled
+uv run python -m regassist.evaluate --retrieval-only --strategy sentence   # score another chunking
+uv run python -m regassist.experiments                 # rebuild docs/experiments.md from saved runs
+uv run python -m regassist.experiments --compare OLD.json NEW.json   # fixed and broken questions
 ```
 
 Metrics are explained in [docs/phase-2.md](docs/phase-2.md).

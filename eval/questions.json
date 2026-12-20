@@ -146,7 +146,7 @@
   {
     "id": "gdpr-breach-deadline",
     "type": "single",
-    "question": "How soon must a controller notify the supervisory authority of a personal data breach?",
+    "question": "Under the GDPR, how soon must a controller notify the supervisory authority of a personal data breach?",
     "answer": "Without undue delay and, where feasible, not later than 72 hours after becoming aware of it, unless the breach is unlikely to result in a risk to people's rights and freedoms. A later notification must give reasons for the delay.",
     "evidence": [
       {
@@ -186,7 +186,7 @@
   {
     "id": "gdpr-response-time",
     "type": "single",
-    "question": "How long does a controller have to respond to a data subject's request?",
+    "question": "Under the GDPR, how long does a controller have to respond to a data subject's request?",
     "answer": "Without undue delay and within one month of receipt; this may be extended by two further months where necessary because of complexity and number of requests, with the data subject informed.",
     "evidence": [
       {
@@ -198,7 +198,7 @@
   {
     "id": "gdpr-dpo",
     "type": "single",
-    "question": "When is appointing a data protection officer mandatory?",
+    "question": "Under the GDPR, when is appointing a data protection officer mandatory?",
     "answer": "When processing is by a public authority or body (except courts acting judicially), or core activities require regular and systematic large-scale monitoring of data subjects, or consist of large-scale processing of special categories of data or data on criminal convictions and offences.",
     "evidence": [
       {
@@ -214,7 +214,7 @@
   {
     "id": "gdpr-automated",
     "type": "single",
-    "question": "What right do people have regarding decisions made only by automated processing?",
+    "question": "Under the GDPR, what right do people have regarding decisions made only by automated processing?",
     "answer": "The right not to be subject to a decision based solely on automated processing, including profiling, that produces legal effects or similarly significantly affects them, with exceptions for contract, authorisation by law, or explicit consent.",
     "evidence": [
       {

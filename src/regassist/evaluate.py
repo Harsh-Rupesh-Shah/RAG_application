@@ -17,10 +17,12 @@ from pymongo.errors import PyMongoError
 from regassist import chat, gemini, store
 from regassist.chunk import CHUNK_WORDS, OVERLAP_WORDS
 from regassist.config import ROOT, get_settings, require_settings
-from regassist.ingest import chunks_for
 from regassist.parse import DOCUMENTS
+from regassist.strategies import SAME_TEXT, STRATEGIES, chunks_for, collection_name
+from regassist.strategies.parent.parents import build_parents, expand
 
-QUESTION_SETS = {"basic": ROOT / "eval" / "questions.json", "hard": ROOT / "eval" / "questions_hard.json"}
+QUESTION_SETS = {"basic": ROOT / "eval" / "questions.json", "hard": ROOT / "eval" / "questions_hard.json",
+                 "lookalike": ROOT / "eval" / "questions_lookalike.json"}
 RESULTS = ROOT / "eval" / "results"
 DEPTH = 20  # deeper search, to tell "not found" apart from "ranked too low"
 REFUSAL = "I don't know based on these documents."
@@ -93,6 +95,12 @@ def evidence_ranks(evidence: list[dict], hits: list[dict]) -> list[int | None]:
     return [next((rank for rank, hit in enumerate(hits, 1) if contains(hit, item)), None) for item in evidence]
 
 
+def wrong_law(evidence: list[dict], hits: list[dict]) -> float:
+    """Share of results from a document that holds none of the evidence, e.g. the GDPR for an EUDPR question."""
+    right = {item["doc_id"] for item in evidence}
+    return sum(hit["doc_id"] not in right for hit in hits) / len(hits)
+
+
 def retrieval_scores(ranks: list, deep_ranks: list) -> dict:
     found = [rank for rank in ranks if rank]
     return {
@@ -109,8 +117,8 @@ def load_questions(chosen: str) -> list[dict]:
     return [q | {"set": name} for name in names for q in json.loads(QUESTION_SETS[name].read_text(encoding="utf-8"))]
 
 
-def check_questions(questions: list[dict], chunks: list[dict]) -> list[str]:
-    """Problems in the question set. Every evidence quote must be findable in some chunk."""
+def check_questions(questions: list[dict]) -> list[str]:
+    """Problems in the question set itself."""
     problems = []
     ids = [q["id"] for q in questions]
     problems += [f"{i}: duplicate id" for i in sorted(set(ids)) if ids.count(i) > 1]
@@ -119,10 +127,13 @@ def check_questions(questions: list[dict], chunks: list[dict]) -> list[str]:
             problems.append(f"{q['id']}: only answerable questions have evidence, and all of them need it")
         problems += [f"{q['id']}: the reference answer does not contain its own key fact: {pattern}"
                      for pattern in q.get("must", []) if not re.search(pattern, q["answer"], re.IGNORECASE)]
-        for item in q["evidence"]:
-            if not any(contains(chunk, item) for chunk in chunks):
-                problems.append(f"{q['id']}: no chunk of {item['doc_id']} contains: {item['quote'][:70]}")
     return problems
+
+
+def missing_quotes(questions: list[dict], chunks: list[dict]) -> list[str]:
+    """Evidence quotes that no single chunk contains, so search can never find them whole."""
+    return [f"{q['id']}: no chunk of {item['doc_id']} contains: {item['quote'][:70]}"
+            for q in questions for item in q["evidence"] if not any(contains(chunk, item) for chunk in chunks)]
 
 
 def cached(collection, parts: list[str], make) -> dict:
@@ -158,7 +169,9 @@ def grade(db, client, model: str, question: dict, prompt: str, answer: str) -> d
         text = judge_prompt(prompt, question["answer"], answer)
         schema = json.dumps(Verdict.model_json_schema(), sort_keys=True)
         verdict = cached(db.llm_cache, [model, JUDGE_SYSTEM, schema, text], lambda: judge(client, model, text))
-        claims = verdict["claims"]
+        # saying "I don't know" is not a claim about the law, though the judge sometimes lists it as one
+        claims = [c for c in verdict["claims"] if normalise(c["claim"]).strip(' "*.') != sentence]
+        verdict = {**verdict, "claims": claims}
         result = {"correctness": judged_correctness(verdict),
                   "faithfulness": sum(map(supported, claims)) / len(claims) if claims else None,
                   "problem": verdict["problem"], "unsupported": [c["claim"] for c in claims if not supported(c)],
@@ -174,23 +187,34 @@ def grade(db, client, model: str, question: dict, prompt: str, answer: str) -> d
     return result
 
 
-def evaluate_question(question: dict, settings, client, db, retrieval_only: bool) -> dict:
+def search(collection, vector: list[float], k: int, parents: dict | None, exact: bool = False) -> list[dict]:
+    if parents is None:
+        return store.vector_search(collection, vector, k, exact=exact)
+    # parent-child (phase 3): search 4 times as many children, keep the first k distinct parents
+    return expand(store.vector_search(collection, vector, k * 4, exact=exact), parents, k)
+
+
+def evaluate_question(question: dict, settings, client, db, retrieval_only: bool, strategy: str,
+                      parents: dict | None = None) -> dict:
     model = settings.embedding_model
     text = gemini.query_text(question["question"])
     vector = cached(db.query_vectors, [model, str(gemini.DIMENSIONS), text],
                     lambda: {"vector": gemini.embed(client, model, [text])[0]})["vector"]
-    collection = db[store.COLLECTION]
+    collection = db[collection_name(strategy)]
     started = time.monotonic()
-    hits = store.vector_search(collection, vector, chat.TOP_K)  # exactly what chat sends to the model
+    hits = search(collection, vector, chat.TOP_K, parents)  # exactly what the answer model gets
     row = {"id": question["id"], "set": question["set"], "type": question["type"],
            "search_seconds": time.monotonic() - started,
+           # how much text the answer model reads; bigger chunks find more but cost more
+           "context_words": sum(len(h["text"].split()) for h in hits),
            "retrieved": [{"section": h["section"], "doc_id": h["doc_id"], "score": h["score"]} for h in hits]}
-    exact = store.vector_search(collection, vector, chat.TOP_K, exact=True)
+    exact = search(collection, vector, chat.TOP_K, parents, exact=True)
     row["ann_overlap"] = len({h["_id"] for h in hits} & {h["_id"] for h in exact}) / chat.TOP_K
     if question["evidence"]:
-        deep = store.vector_search(collection, vector, DEPTH)
+        deep = search(collection, vector, DEPTH, parents)
         ranks = evidence_ranks(question["evidence"], hits)
-        row.update(retrieval_scores(ranks, evidence_ranks(question["evidence"], deep)), ranks=ranks)
+        row.update(retrieval_scores(ranks, evidence_ranks(question["evidence"], deep)), ranks=ranks,
+                   wrong_law=wrong_law(question["evidence"], hits))
     if retrieval_only:
         return row
 
@@ -218,7 +242,8 @@ def summarise(rows: list[dict]) -> dict:
     groups = {"all": rows}
     groups |= {f"set: {name}": [r for r in rows if r["set"] == name] for name in dict.fromkeys(r["set"] for r in rows)}
     groups |= {name: [r for r in rows if r["type"] == name] for name in dict.fromkeys(r["type"] for r in rows)}
-    keys = ("hit", "recall", "complete", "rr", "deep_recall", "points", "faithfulness", "passed")
+    keys = ("hit", "recall", "complete", "rr", "deep_recall", "wrong_law", "context_words",
+            "points", "faithfulness", "passed")
     summary = {"questions": len(rows),
                "groups": {name: {"n": len(group)} | {key: mean(group, key) for key in keys}
                           for name, group in groups.items()},
@@ -244,7 +269,7 @@ def scorecard(summary: dict, rows: list[dict]) -> str:
         return "-" if value is None else f"{value:.{digits}f}"
 
     columns = {"hit": f"hit@{chat.TOP_K}", "recall": f"rec@{chat.TOP_K}", "complete": "found",
-               "rr": f"MRR@{chat.TOP_K}", "deep_recall": f"rec@{DEPTH}"}
+               "rr": f"MRR@{chat.TOP_K}", "deep_recall": f"rec@{DEPTH}", "wrong_law": "wronglaw"}
     answers = summary.get("answers")
     if answers:
         columns |= {"points": "correct", "faithfulness": "faithful", "passed": "PASS"}
@@ -252,7 +277,8 @@ def scorecard(summary: dict, rows: list[dict]) -> str:
              f"{'':18}{'n':>4}" + "".join(f"{title:>9}" for title in columns.values())]
     lines += [f"{name:18}{group['n']:>4}" + "".join(f"{show(group[key]):>9}" for key in columns)
               for name, group in summary["groups"].items()]
-    lines += ["", f"HNSW agrees with exact search: {show(summary['ann_overlap'])}",
+    lines += ["", f"Words sent to the answer model per question: {show(summary['groups']['all']['context_words'], 0)}",
+              f"HNSW agrees with exact search: {show(summary['ann_overlap'])}",
               f"Median search time: {summary['search_ms_median']:.0f} ms"]
     if answers:
         lines += [f"Key facts present: {answers['facts'][0]}/{answers['facts'][1]}",
@@ -313,6 +339,8 @@ def main() -> None:
     mode.add_argument("--retrieval-only", action="store_true", help="skip answers and judging")
     parser.add_argument("--set", choices=[*QUESTION_SETS, "all"], default="all", help="which questions to run")
     parser.add_argument("--limit", type=int, help="only the first N questions")
+    parser.add_argument("--label", default="", help="what this run tests, shown in docs/experiments.md")
+    parser.add_argument("--strategy", choices=STRATEGIES, default="window", help="which chunking to search (phase 3)")
     args = parser.parse_args()
     settings = get_settings() if args.check else require_settings()
     if args.check_judge:
@@ -320,11 +348,16 @@ def main() -> None:
         return
 
     questions = load_questions(args.set)
-    chunks = [c for d in DOCUMENTS for c in chunks_for(d, settings.embedding_model)]
-    problems = check_questions(questions, chunks)
+    chunks = [c for d in DOCUMENTS for c in chunks_for(d, settings.embedding_model, args.strategy)]
+    problems, missing = check_questions(questions), missing_quotes(questions, chunks)
+    if args.strategy == "window":
+        problems += missing  # the baseline proves every quote is real text
     if problems:
         raise SystemExit("Problems in the question set:\n  " + "\n  ".join(problems))
-    print(f"{len(questions)} questions, every evidence quote found in the {len(chunks)} chunks")
+    print(f"{len(questions)} questions, {len(chunks)} {args.strategy} chunks")
+    if missing:  # a quote this strategy cut in two can only be missed: that is part of its score
+        print(f"{len(missing)} evidence quotes are split across chunks and will count as misses:\n  "
+              + "\n  ".join(missing))
     if args.check:
         return
 
@@ -333,17 +366,23 @@ def main() -> None:
     client = gemini.make_client(settings.gemini_api_key)
     db = store.get_collection(settings).database
     # scores must describe the current code, not an older ingestion
-    if set(db[store.COLLECTION].distinct("_id")) != {c["_id"] for c in chunks}:
-        raise SystemExit("Database differs from the current chunks. Run: uv run python -m regassist.ingest")
-    if not store.index_ready(db[store.COLLECTION]):
-        raise SystemExit("Vector index not ready. Run: uv run python -m regassist.ingest")
+    collection = db[collection_name(args.strategy)]
+    command = "regassist.ingest" if args.strategy == "window" else f"regassist.strategies.ingest --strategy {args.strategy}"
+    if args.strategy == "contextual":
+        command = "regassist.strategies.contextual.ingest"
+    # contextual ids include the note, so it is compared by the id the chunk has without one
+    if set(collection.distinct("base_id" if args.strategy in SAME_TEXT else "_id")) != {c["_id"] for c in chunks}:
+        raise SystemExit(f"Database differs from the current {args.strategy} chunks. Run: uv run python -m {command}")
+    if not store.index_ready(collection):
+        raise SystemExit(f"Vector index not ready. Run: uv run python -m {command}")
 
+    parents = build_parents(chunks) if args.strategy == "parent" else None
     selected = questions[:args.limit]
     rows = []
     try:
         for number, question in enumerate(selected, 1):
             print(f"[{number}/{len(selected)}] {question['id']}", flush=True)
-            rows.append(evaluate_question(question, settings, client, db, args.retrieval_only))
+            rows.append(evaluate_question(question, settings, client, db, args.retrieval_only, args.strategy, parents))
     except gemini.DailyQuotaExhausted as error:
         raise SystemExit(f"Daily Gemini quota used up: {error}\nFinished work is cached; run again later.")
     except (errors.APIError, httpx2.HTTPError, PyMongoError, ValueError) as error:
@@ -351,7 +390,8 @@ def main() -> None:
 
     summary = summarise(rows)
     print(scorecard(summary, rows))
-    config = {"question_set": args.set, "chunks": len(chunks), "chunk_words": CHUNK_WORDS,
+    config = {"label": args.label, "documents": [d.doc_id for d in DOCUMENTS],
+              "question_set": args.set, "strategy": args.strategy, "chunks": len(chunks), "chunk_words": CHUNK_WORDS,
               "overlap_words": OVERLAP_WORDS, "top_k": chat.TOP_K,
               "embedding_model": settings.embedding_model, "dimensions": gemini.DIMENSIONS,
               "answer_model": None if args.retrieval_only else settings.gemini_model,

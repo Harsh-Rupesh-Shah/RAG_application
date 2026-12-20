@@ -29,6 +29,14 @@ DOCUMENTS = [
     Document("nist-ai-rmf", "raw/nist/NIST.AI.100-1.pdf", "NIST AI RMF 1.0",
              "NIST AI Risk Management Framework 1.0, NIST AI 100-1 (January 2023)",
              "nist", 23, first_page=6),
+    # phase 3: lookalikes of the laws above, so search can pick the wrong law
+    Document("eudpr", "raw/EUDPR.pdf", "EUDPR",
+             "EUDPR (data protection by EU institutions), Regulation (EU) 2018/1725, "
+             "Official Journal text of 21 November 2018", "eu", 101),
+    Document("led", "raw/LED.pdf", "Law Enforcement Directive",
+             "Law Enforcement Directive (EU) 2016/680, Official Journal text of 4 May 2016", "eu", 65),
+    Document("nis2", "raw/NIS2.pdf", "NIS2 Directive",
+             "NIS2 Directive (EU) 2022/2555 on cybersecurity, Official Journal text of 27 December 2022", "eu", 46),
 ]
 
 # running headers and footers, matched against a whole line
